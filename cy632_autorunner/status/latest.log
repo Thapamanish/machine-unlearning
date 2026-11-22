@@ -2,126 +2,6 @@
 
 
 
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
-
-
-[A
-
-
-[A[A
-
-
-
-[A[A[A
-
-
-
-
 [A[A[A[A
 
 
@@ -398,3 +278,123 @@ Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
 Downloading pycparser-3.11-py3-none-any.whl (51 kB)
 Installing collected packages: pytz, libclang, flatbuffers, wrapt, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, six, regex, pyparsing, pycparser, pyasn1, protobuf, pillow, opt-einsum, oauthlib, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-nvcc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, markupsafe, markdown, kiwisolver, keras, idna, gast, fonttools, cycler, cloudpickle, click, charset_normalizer, certifi, absl-py, werkzeug, scipy, requests, python-dateutil, pyasn1-modules, nvidia-cusparse-cu12, nvidia-cudnn-cu12, ml-dtypes, joblib, h5py, grpcio, google-pasta, contourpy, cffi, astunparse, scikit-learn, requests-oauthlib, pandas, nvidia-cusolver-cu12, nltk, matplotlib, cryptography, seaborn, google-auth, google-auth-oauthlib, tensorboard, tensorflow
+Successfully installed absl-py-2.5.1 astunparse-1.6.3 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.2 click-8.1.3 cloudpickle-3.1.3 contourpy-1.3.2 cryptography-50.0.2 cycler-0.12.1 flatbuffers-25.12.19 fonttools-4.65.0 gast-0.7.0 google-auth-2.63.1 google-auth-oauthlib-1.5.0 google-pasta-0.2.0 grpcio-1.85.3 h5py-3.16.0 idna-3.20 joblib-1.6.0 keras-2.15.0 kiwisolver-1.5.1 libclang-18.1.1 markdown-3.10.3 markupsafe-3.0.4 matplotlib-3.7.5 ml-dtypes-0.3.2 nltk-3.8.1 numpy-1.26.4 nvidia-cublas-cu12-12.2.5.6 nvidia-cuda-cupti-cu12-12.2.142 nvidia-cuda-nvcc-cu12-12.2.140 nvidia-cuda-nvrtc-cu12-12.2.140 nvidia-cuda-runtime-cu12-12.2.140 nvidia-cudnn-cu12-8.9.4.25 nvidia-cufft-cu12-11.0.8.103 nvidia-curand-cu12-10.3.3.141 nvidia-cusolver-cu12-11.5.2.141 nvidia-cusparse-cu12-12.1.2.141 nvidia-nccl-cu12-2.16.5 nvidia-nvjitlink-cu12-12.2.140 oauthlib-4.0.1 opt-einsum-3.4.0 pandas-1.5.3 pillow-12.3.0 protobuf-4.25.9 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 regex-2026.9.29 requests-2.34.2 requests-oauthlib-2.0.0 scikit-learn-1.3.2 scipy-1.11.4 seaborn-0.12.2 six-1.17.0 tensorboard-2.15.2 tensorboard-data-server-0.7.2 tensorflow-2.15.1 tensorflow-estimator-2.15.0 tensorflow-io-gcs-filesystem-0.37.1 termcolor-3.3.0 threadpoolctl-3.8.0 tqdm-4.65.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 wrapt-1.14.2
+No broken requirements found.
+Cloning into 'upstream/MachineUnlearning'...
+HEAD is now at 10fadb2 Create LICENSE
+2026-11-22 02:51:53.995127: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-22 02:51:53.995196: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-22 02:51:53.996109: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+{
+  "status": "passed",
+  "runtime": {
+    "tensorflow": "2.15.1",
+    "visible_physical_gpus": [
+      "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:2', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:3', device_type='GPU')"
+    ],
+    "selected_gpu": "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+    "memory_growth": true,
+    "build": {
+      "cpu_compiler": "/usr/lib/llvm-17/bin/clang",
+      "cuda_compute_capabilities": [
+        "sm_50",
+        "sm_60",
+        "sm_70",
+        "sm_75",
+        "compute_80"
+      ],
+      "cuda_version": "12.2",
+      "cudnn_version": "8",
+      "is_cuda_build": true,
+      "is_rocm_build": false,
+      "is_tensorrt_build": true
+    }
+  },
+  "gpu_device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "gpu_matmul_sum": 512.0,
+  "gradient_analytic": -0.9969306839158207,
+  "gradient_finite_difference": -0.996930683921926,
+  "gradient_relative_error": 6.124024000042039e-12,
+  "max_update_error": 0.0,
+  "noop_gradient_zero": true,
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "interpreter": "/home/jovyan/pmsc/cy632-remote/.conda/cy632-tf215/bin/python",
+  "pip_freeze": [
+    "absl-py==2.5.1",
+    "astunparse==1.6.3",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "charset-normalizer==3.5.2",
+    "click==8.1.3",
+    "cloudpickle==3.1.3",
+    "contourpy==1.3.2",
+    "cryptography==50.0.2",
+    "cycler==0.12.1",
+    "flatbuffers==25.12.19",
+    "fonttools==4.65.0",
+    "gast==0.7.0",
+    "google-auth==2.63.1",
+    "google-auth-oauthlib==1.5.0",
+    "google-pasta==0.2.0",
+    "grpcio==1.85.3",
+    "h5py==3.16.0",
+    "idna==3.20",
+    "joblib==1.6.0",
+    "keras==2.15.0",
+    "kiwisolver==1.5.1",
+    "libclang==18.1.1",
+    "Markdown==3.10.3",
+    "MarkupSafe==3.0.4",
+    "matplotlib==3.7.5",
+    "ml-dtypes==0.3.2",
+    "nltk==3.8.1",
+    "numpy==1.26.4",
+    "nvidia-cublas-cu12==12.2.5.6",
+    "nvidia-cuda-cupti-cu12==12.2.142",
+    "nvidia-cuda-nvcc-cu12==12.2.140",
+    "nvidia-cuda-nvrtc-cu12==12.2.140",
+    "nvidia-cuda-runtime-cu12==12.2.140",
+    "nvidia-cudnn-cu12==8.9.4.25",
+    "nvidia-cufft-cu12==11.0.8.103",
+    "nvidia-curand-cu12==10.3.3.141",
+    "nvidia-cusolver-cu12==11.5.2.141",
+    "nvidia-cusparse-cu12==12.1.2.141",
+    "nvidia-nccl-cu12==2.16.5",
+    "nvidia-nvjitlink-cu12==12.2.140",
+    "oauthlib==4.0.1",
+    "opt_einsum==3.4.0",
+    "packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1785888127/work",
+    "pandas==1.5.3",
+    "pillow==12.3.0",
+    "protobuf==4.25.9",
+    "pyasn1==0.6.5",
+    "pyasn1_modules==0.4.2",
+    "pycparser==3.11",
+    "pyparsing==3.3.3",
+    "python-dateutil==3.0.0",
+    "pytz==2026.6",
+    "regex==2026.9.29",
+    "requests==2.34.2",
+    "requests-oauthlib==2.0.0",
+    "scikit-learn==1.3.2",
+    "scipy==1.11.4",
+    "seaborn==0.12.2",
+    "six==1.17.0",
+    "tensorboard==2.15.2",
+    "tensorboard-data-server==0.7.2",
+    "tensorflow==2.15.1",
+    "tensorflow-estimator==2.15.0",
+    "tensorflow-io-gcs-filesystem==0.37.1",
+    "termcolor==3.3.0",
+    "threadpoolctl==3.8.0",
+    "tqdm==4.65.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "urllib3==2.8.0",
+    "Werkzeug==3.1.9",
+    "wrapt==1.14.2"
+  ]
+}
