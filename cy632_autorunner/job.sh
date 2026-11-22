@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# run: 008_references_imbalanced_42
-# One reference check paired to the existing imbalanced seed-42 checkpoint.
-bash scripts/tf_python.sh experiment/references.py --source runs/aware_imbalanced_42 --output runs/references_imbalanced_42
-mkdir -p results/references_imbalanced_42
-cp runs/references_imbalanced_42/metrics.json results/references_imbalanced_42/metrics.json
+# run: 009_remaining_references
+# Seven remaining paired references; validation only.
+for seed in 42 43 44 45; do
+  for condition in balanced imbalanced; do
+    if [ "$condition" = imbalanced ] && [ "$seed" = 42 ]; then continue; fi
+    output="references_${condition}_${seed}"
+    bash scripts/tf_python.sh experiment/references.py --source "runs/aware_${condition}_${seed}" --output "runs/$output"
+    mkdir -p "results/$output"
+    cp "runs/$output/metrics.json" "results/$output/metrics.json"
+  done
+done
