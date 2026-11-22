@@ -1,158 +1,3 @@
-            0,
-            1,
-            71,
-            1,
-            6
-          ],
-          [
-            5,
-            4,
-            0,
-            1,
-            1,
-            0,
-            1,
-            0,
-            84,
-            4
-          ],
-          [
-            6,
-            15,
-            0,
-            1,
-            0,
-            1,
-            0,
-            6,
-            3,
-            68
-          ]
-        ]
-      },
-      "repair_seconds": 1.4248576799873263,
-      "trace": [
-        {
-          "round": 1,
-          "error_pool": 175,
-          "draws": 175,
-          "target_draws": 82,
-          "indices": [
-            2834,
-            722,
-            587,
-            1997,
-            4595,
-            2320,
-            502,
-            838,
-            2082,
-            2401,
-            281,
-            609,
-            1045,
-            444,
-            1661,
-            2636,
-            4741,
-            4762,
-            4158,
-            172,
-            4909,
-            625,
-            3333,
-            3618,
-            3858,
-            4106,
-            1737,
-            2405,
-            3481,
-            1269,
-            1720,
-            2254,
-            4134,
-            2882,
-            50,
-            2008,
-            3380,
-            766,
-            11,
-            1434,
-            4629,
-            4143,
-            2507,
-            4184,
-            3518,
-            301,
-            2308,
-            3597,
-            4190,
-            4420,
-            530,
-            2116,
-            4925,
-            3434,
-            392,
-            3270,
-            2293,
-            3650,
-            4166,
-            3736,
-            1910,
-            3354,
-            2771,
-            2379,
-            2011,
-            3279,
-            1726,
-            3041,
-            217,
-            1860,
-            3931,
-            3282,
-            4729,
-            1112,
-            4722,
-            4850,
-            2737,
-            637,
-            1981,
-            1275,
-            1049,
-            3768,
-            561,
-            2236,
-            2796,
-            1866,
-            4035,
-            221,
-            1972,
-            4126,
-            3951,
-            4439,
-            4643,
-            4065,
-            845,
-            2716,
-            816,
-            2471,
-            2150,
-            2530,
-            3831,
-            3859,
-            3346,
-            2312,
-            2810,
-            2920,
-            2827,
-            476,
-            2835,
-            4774,
-            4412,
-            4895,
-            4920,
-            4407,
-            4,
             2265,
             3178,
             337,
@@ -398,3 +243,158 @@
 2026-11-22 20:21:38.806073: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
 2026-11-22 20:21:38.806134: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
 2026-11-22 20:21:38.807331: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+WARNING:absl:Skipping variable loading for optimizer 'Adam', because it has 1 variables whereas the saved optimizer has 91 variables. 
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+Epoch 1/20
+2026-11-22 20:21:44.335161: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795378905.955010   43215 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+79/79 - 8s - loss: 2.3599 - accuracy: 0.2496 - 8s/epoch - 98ms/step
+Epoch 2/20
+79/79 - 2s - loss: 1.8396 - accuracy: 0.3750 - 2s/epoch - 28ms/step
+Epoch 3/20
+79/79 - 2s - loss: 1.5781 - accuracy: 0.4536 - 2s/epoch - 28ms/step
+Epoch 4/20
+79/79 - 2s - loss: 1.4388 - accuracy: 0.4994 - 2s/epoch - 28ms/step
+Epoch 5/20
+79/79 - 2s - loss: 1.3150 - accuracy: 0.5262 - 2s/epoch - 28ms/step
+Epoch 6/20
+79/79 - 2s - loss: 1.2220 - accuracy: 0.5748 - 2s/epoch - 28ms/step
+Epoch 7/20
+79/79 - 2s - loss: 1.1045 - accuracy: 0.6140 - 2s/epoch - 28ms/step
+Epoch 8/20
+79/79 - 2s - loss: 1.0425 - accuracy: 0.6318 - 2s/epoch - 28ms/step
+Epoch 9/20
+79/79 - 2s - loss: 0.9796 - accuracy: 0.6482 - 2s/epoch - 28ms/step
+Epoch 10/20
+79/79 - 2s - loss: 0.9048 - accuracy: 0.6872 - 2s/epoch - 28ms/step
+Epoch 11/20
+79/79 - 2s - loss: 0.8343 - accuracy: 0.7054 - 2s/epoch - 28ms/step
+Epoch 12/20
