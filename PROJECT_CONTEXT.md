@@ -1,16 +1,16 @@
-# CY632 project context
+# Project context
 
-Updated: 2026-11-21 (America/Los_Angeles).
+Updated: 2026-11-21.
 
-- Question: under a fixed repair budget, does class-aware correction-batch sampling improve poisoned minority-class recall? This is a hypothesis; novelty and improvement are unconfirmed.
-- User: individual CS graduate student; explain choices simply. AI assistance allowed by professor; syllabus also requires attribution for generated material.
-- Scope: CIFAR-10, CNN, balanced/imbalanced data, known label replacements; poisoned/retrained/fine-tuned/original random repair/proposed repair; paired splits and poisoning, several seeds, validation separate from final test. No certified-forgetting claim for CNNs.
-- Execution: SDSU JupyterHub confirmed. GPU model and memory UNKNOWN. User requests an auto runner like the previous DQN project. Connection cell/script/URL requested; no remote connection established. Do not choose CUDA/framework installation until preflight output arrives.
-- Local: initially empty directory, no parent Git repository; macOS arm64, /usr/bin/python3 3.9.6; no NumPy/TensorFlow/PyTorch installed in that interpreter.
-- Authors' source downloaded unchanged into `upstream/MachineUnlearning`, sparse checkout excluding models/data. Commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2`; MIT license retained (including upstream placeholder copyright). Not a submodule.
-- Confirmed from syllabus: graduate students work individually; final report due Fri Dec 11, 2026, 11:59 PM; report 20% and presentation 10% of course grade. Project instruction file not found in supplied course folder listing. Report length 6–10 pages and five-minute presentation remain user-provided, unverified requirements.
-- Key finding: production repair code samples current errors across corrected training labels, substitutes current predictions as old labels, and updates the last six trainable tensors. This differs from a direct known-old-label gradient update.
-- Design issue: all known poisoned examples from one true class make class-balanced sampling of only that set degenerate. Specify sampling across the entire training-error pool before implementing the extension.
-- Commands run: `git clone --depth 1 --filter=blob:none --no-checkout https://github.com/alewarne/MachineUnlearning.git upstream/MachineUnlearning`; sparse checkout excludes `/models/` and `/train_test_data/`; `git ... rev-parse HEAD`; local package inspection.
-- Results: NO model training or CIFAR experiment has run. No measured repair/accuracy results. No extension implemented. See `docs/INITIAL_AUDIT.md` and `README.md`.
-- Next: obtain auto-runner connection and execute `scripts/inspect_environment.py` on JupyterHub. Select compatible isolated environment, then run exactly one small random-repair baseline using `scripts/small_baseline.py`. Inspect logged validation metrics before any extension or suite.
+- Research question: does class-aware batch selection improve minority-class label-poisoning repair under matched resources? Hypothesis only; novelty is unconfirmed.
+- Base paper/code: Warnecke et al., NDSS 2023; upstream commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2`, MIT license preserved.
+- Original CIFAR loop samples current errors against corrected labels, substitutes current predictions as old labels, and updates the final six trainable tensors. Sequential updates/batches are prior work.
+- Candidate extension must sample across the full error pool: balancing only known poison instances is degenerate when they all belong to one true class.
+- Environment setup in progress: separate `.conda/cy632-tf215`, Python 3.10, TensorFlow 2.15.1/Keras 2, pinned dependencies in `requirements/tf215-pilot.txt`. Runtime adaptation from the authors’ TF 2.7.
+- Available remote hardware: A100 MIG slices (~9.5 GiB each). Use one visible GPU with memory growth; do not modify other projects’ environments.
+- Commands: `bash scripts/setup_tf215.sh`; `bash scripts/tf_python.sh scripts/check_tf215.py`; then `bash scripts/tf_python.sh scripts/small_baseline.py --config configs/small_baseline.json --output runs/pilot_001`.
+- Pilot: balanced 5,000 training / 1,000 validation, 500 paired flips, seed 42, five epochs, two random repair rounds. No final test evaluation. Results pending; extension not implemented.
+- Controls for later work: paired data/poisoning/checkpoints, explicit repair budget, validation-only tuning, multiple seeds; accuracy recovery is not certified forgetting.
+- Course confirmed from syllabus: individual graduate project; report due Dec 11, 2026, 11:59 PM. Separate instructions still needed to verify user-recorded 6–10 pages and five-minute presentation. Attribute AI assistance.
+- Remote job coordination exists only on `cy632/autorunner`; keep main limited to research files.
+- Next: complete GPU/gradient checks, run one small pilot, record measured results before implementing the extension.

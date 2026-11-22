@@ -1,32 +1,36 @@
-# CY632 — Repairing Poisoned Models
+# Repairing Poisoned Models
 
-Research question: under a fixed repair budget, can class-aware correction batches improve repair of a poisoned minority class? Improvement and novelty are unconfirmed.
+CY632: Privacy and Security in Modern Computing — individual graduate project.
 
-Current stage: paper/source audit complete; remote hardware check and one small baseline are next. **No model experiment has run.** Read `PROJECT_CONTEXT.md` to resume and `docs/INITIAL_AUDIT.md` for findings and sources.
+**Research question:** Under a fixed repair budget, can class-aware correction batches recover a poisoned minority class better than random correction batches?
 
-## Coordinated execution
+Based on Warnecke et al., [Machine Unlearning of Features and Labels](https://www.ndss-symposium.org/ndss-paper/machine-unlearning-of-features-and-labels/), NDSS 2023, and the [authors’ implementation](https://github.com/alewarne/MachineUnlearning).
 
-Recovered the earlier Git-based workflow from [the DQN runner](https://github.com/Thapamanish/breakout-dqn/blob/afd2cb0af83b1b412ade6d40496c002259948453/auto_runner.py). It was removed from current main; only main currently exists. This project's runner is a new implementation with two job types, explicit exit codes, no automatic checkpoint searches, no package installation, and no automatic GPU selection.
+## Current scope
 
-1. Use a dedicated **private CY632 repository** and a separate JupyterHub clone. Remote repository creation/publication is not yet performed. Keep existing DQN files and runner separate.
-2. In the JupyterHub clone, ensure Git read/write authentication is already configured. Do not paste credentials into chat or source files. Set repository-local Git author identity if not already configured.
-3. Run `python3 scripts/auto_runner.py --once`. The initial queue contains only an environment check. It writes `coordination/results/001_environment.log` and `state.json`, then commits and pushes those paths. Inspect those outputs before choosing dependencies or training.
-4. To listen for later jobs: `nohup python3 -u scripts/auto_runner.py > runner.log 2>&1 &`. A startup failure is visible in runner.log. Stop with Ctrl-C when foregrounded, or terminate its PID when backgrounded. Failed/interrupted jobs require a new job ID; they are never silently retried.
+The first experiment is a small execution pilot of the original random first-order repair method: CIFAR-10, the authors’ CNN, 5,000 balanced training images, 1,000 validation images, 500 label flips, five training epochs, and two repair rounds. Validation is drawn from the official training partition. The official test set is not evaluated.
 
-The runner requires a clean dedicated clone, branch `main` by default, and one writer for results. It stops on Git conflicts. It commits only `coordination/results/`; data and weights stay on JupyterHub. Do not have another process write result files. Dependency commands will be selected after current GPU, Python, framework, and driver inspection. Historical A100 MIG hardware from Nov 9 is not confirmation of today's allocation.
+This is an adapted implementation run, not a replication of the paper’s reported accuracy. It uses TensorFlow 2.15.1 rather than 2.7, smaller data, and shorter training. The class-aware extension is not implemented yet. No improvement or novelty claim is made.
 
-## Small baseline, after preflight
+## Run the pilot
 
-This is an **adapted execution pilot**, not a reproduction of the paper's reported numerical accuracy. Config: 5,000 balanced training images, 1,000 separate validation images from the official training partition, 500 paired class flips, five epochs, one seed, two random first-order correction rounds. Uses authors' VGG and unchanged repair function. The complete Keras download includes official test data, which is immediately discarded and never evaluated.
-
-Once the compatible environment is selected, run:
+Requires Linux, conda, Git, and an allocated NVIDIA GPU. Setup creates a separate project-local environment.
 
 ```bash
-python scripts/small_baseline.py --config configs/small_baseline.json --output runs/pilot_001
+bash scripts/setup_tf215.sh
+bash scripts/tf_python.sh scripts/check_tf215.py
+bash scripts/tf_python.sh scripts/small_baseline.py \
+  --config configs/small_baseline.json --output runs/pilot_001
 ```
 
-Or explicitly append a `small_baseline` job to `coordination/jobs.json` with a new ID and `timeout_seconds` of at most 3600. None is queued now. We have no measured runtime estimate for the allocated device yet.
+The runtime check verifies GPU execution, the authors’ first-order gradient against finite differences, and the update sign. The pilot saves its exact split/poison manifest, config, checkpoints, per-class recall, macro recall, accuracy, confusion matrices, training history, and repair time. Use a new output directory for a new run.
 
-The baseline checks the audited upstream revision and clean status; saves split/poison manifests, exact config, environment, poisoned/repaired checkpoints, validation confusion matrices, per-class recall, macro recall, accuracy, training history, and timing. The authors' repair timer includes scans/updates but subtracts some analysis; do not use it as the final fair end-to-end timing protocol. Retraining and fine-tuning references follow only after this baseline executes correctly. Pilot validation outcomes cannot establish the proposed extension's effectiveness.
+## Evaluation plan
 
-If transferring this workspace, preserve `upstream/MachineUnlearning` and its `.git` metadata, or recreate the clone at the audited commit. Upstream code is MIT licensed; its LICENSE is untouched. See `docs/AI_ASSISTANCE.md` for assistance disclosure.
+Compare poisoned, retrained, fine-tuned, random-repair, and class-aware-repair models on balanced and imbalanced training data. Pair splits and poisoning across methods, match repair resources, tune on validation, and reserve final test evaluation until choices are fixed. Repeat the main comparisons across seeds. Recovery in accuracy does not establish certified forgetting.
+
+Method and compatibility notes: [docs/INITIAL_AUDIT.md](docs/INITIAL_AUDIT.md). Resume notes: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). AI assistance disclosure: [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md).
+
+## Attribution
+
+The original source is downloaded unchanged into `upstream/MachineUnlearning` at commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2`. Its MIT license is retained there. This repository contains the experiment harness and configurations; it does not redistribute the dataset or trained weights.
