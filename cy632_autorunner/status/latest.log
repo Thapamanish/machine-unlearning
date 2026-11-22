@@ -1,101 +1,3 @@
-            8,
-            8,
-            3
-          ],
-          [
-            4,
-            1,
-            10,
-            0,
-            58,
-            4,
-            12,
-            9,
-            2,
-            0
-          ],
-          [
-            4,
-            0,
-            7,
-            3,
-            10,
-            60,
-            6,
-            7,
-            2,
-            1
-          ],
-          [
-            0,
-            3,
-            4,
-            0,
-            6,
-            1,
-            81,
-            3,
-            1,
-            1
-          ],
-          [
-            4,
-            0,
-            3,
-            0,
-            12,
-            10,
-            1,
-            66,
-            1,
-            3
-          ],
-          [
-            11,
-            7,
-            2,
-            0,
-            0,
-            1,
-            2,
-            1,
-            71,
-            5
-          ],
-          [
-            3,
-            14,
-            0,
-            0,
-            0,
-            2,
-            5,
-            7,
-            6,
-            63
-          ]
-        ]
-      },
-      "repair_seconds": 1.3422954380512238,
-      "trace": [
-        {
-          "round": 1,
-          "error_pool": 85,
-          "draws": 85,
-          "target_draws": 18,
-          "indices": [
-            341,
-            391,
-            2630,
-            261,
-            4403,
-            447,
-            810,
-            2774,
-            1837,
-            1743,
-            2531,
-            2525,
             1139,
             1269,
             3941,
@@ -398,3 +300,101 @@ Epoch 2/20
 Epoch 3/20
 72/72 - 2s - loss: 1.5394 - accuracy: 0.4778 - 2s/epoch - 29ms/step
 Epoch 4/20
+72/72 - 2s - loss: 1.3690 - accuracy: 0.5259 - 2s/epoch - 29ms/step
+Epoch 5/20
+72/72 - 2s - loss: 1.2391 - accuracy: 0.5702 - 2s/epoch - 29ms/step
+Epoch 6/20
+72/72 - 2s - loss: 1.1283 - accuracy: 0.5996 - 2s/epoch - 29ms/step
+Epoch 7/20
+72/72 - 2s - loss: 1.0210 - accuracy: 0.6459 - 2s/epoch - 29ms/step
+Epoch 8/20
+72/72 - 2s - loss: 0.9556 - accuracy: 0.6652 - 2s/epoch - 29ms/step
+Epoch 9/20
+72/72 - 2s - loss: 0.8886 - accuracy: 0.6880 - 2s/epoch - 29ms/step
+Epoch 10/20
+72/72 - 2s - loss: 0.8274 - accuracy: 0.7096 - 2s/epoch - 29ms/step
+Epoch 11/20
+72/72 - 2s - loss: 0.7844 - accuracy: 0.7250 - 2s/epoch - 29ms/step
+Epoch 12/20
+72/72 - 2s - loss: 0.6933 - accuracy: 0.7478 - 2s/epoch - 29ms/step
+Epoch 13/20
+72/72 - 2s - loss: 0.6585 - accuracy: 0.7678 - 2s/epoch - 29ms/step
+Epoch 14/20
+72/72 - 2s - loss: 0.5878 - accuracy: 0.7959 - 2s/epoch - 29ms/step
+Epoch 15/20
+72/72 - 2s - loss: 0.5495 - accuracy: 0.8115 - 2s/epoch - 29ms/step
+Epoch 16/20
+72/72 - 2s - loss: 0.5119 - accuracy: 0.8233 - 2s/epoch - 29ms/step
+Epoch 17/20
+72/72 - 2s - loss: 0.4770 - accuracy: 0.8357 - 2s/epoch - 29ms/step
+Epoch 18/20
+72/72 - 2s - loss: 0.4474 - accuracy: 0.8474 - 2s/epoch - 29ms/step
+Epoch 19/20
+72/72 - 2s - loss: 0.3883 - accuracy: 0.8726 - 2s/epoch - 29ms/step
+Epoch 20/20
+72/72 - 2s - loss: 0.3626 - accuracy: 0.8841 - 2s/epoch - 29ms/step
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+WARNING:absl:Skipping variable loading for optimizer 'SGD', because it has 1 variables whereas the saved optimizer has 91 variables. 
