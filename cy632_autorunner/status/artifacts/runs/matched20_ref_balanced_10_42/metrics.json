@@ -1,0 +1,492 @@
+{
+  "status": "completed",
+  "source_condition": "balanced",
+  "seed": 42,
+  "source_manifest_sha256": "32d68963746a3ba1b3d8e5cb693df1d890d03b2d4689efd646c3c2e64c85e627",
+  "source_poisoned_checkpoint_sha256": "d418e48584bd1a2758aabc9cbeae6fcdcea46a705a53a2118c7023930dc735bc",
+  "source_poisoned_confusion_matches": true,
+  "upstream_commit": "10fadb2dc1ac0128b56b4450907c4affb508a8f2",
+  "config": {
+    "seed": 42,
+    "target_class": 3,
+    "flip_to_class": 5,
+    "train_per_majority_class": 500,
+    "train_target_imbalanced": 100,
+    "train_target_balanced": 500,
+    "validation_per_class": 100,
+    "poison_count": 50,
+    "epochs": 20,
+    "training_batch_size": 64,
+    "learning_rate": 0.0001,
+    "dense_units": 512,
+    "repair_rounds": 2,
+    "repair_batch_size": 512,
+    "target_fraction": 0.5,
+    "tau": 2e-05
+  },
+  "runtime": {
+    "tensorflow": "2.15.1",
+    "visible_physical_gpus": [
+      "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:2', device_type='GPU')",
+      "PhysicalDevice(name='/physical_device:GPU:3', device_type='GPU')"
+    ],
+    "selected_gpu": "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+    "memory_growth": true,
+    "build": {
+      "cpu_compiler": "/usr/lib/llvm-17/bin/clang",
+      "cuda_compute_capabilities": [
+        "sm_50",
+        "sm_60",
+        "sm_70",
+        "sm_75",
+        "compute_80"
+      ],
+      "cuda_version": "12.2",
+      "cudnn_version": "8",
+      "is_cuda_build": true,
+      "is_rocm_build": false,
+      "is_tensorrt_build": true
+    }
+  },
+  "poisoned": {
+    "accuracy": 0.604,
+    "macro_recall": 0.6039999999999999,
+    "target_recall": 0.29,
+    "per_class_recall": [
+      0.69,
+      0.72,
+      0.48,
+      0.29,
+      0.52,
+      0.55,
+      0.81,
+      0.61,
+      0.68,
+      0.69
+    ],
+    "confusion_matrix": [
+      [
+        69,
+        4,
+        3,
+        1,
+        2,
+        2,
+        0,
+        1,
+        13,
+        5
+      ],
+      [
+        7,
+        72,
+        2,
+        2,
+        0,
+        0,
+        2,
+        1,
+        2,
+        12
+      ],
+      [
+        6,
+        1,
+        48,
+        6,
+        14,
+        12,
+        6,
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        2,
+        29,
+        3,
+        33,
+        15,
+        7,
+        0,
+        5
+      ],
+      [
+        5,
+        2,
+        2,
+        3,
+        52,
+        7,
+        16,
+        10,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        6,
+        11,
+        9,
+        55,
+        7,
+        7,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        3,
+        3,
+        3,
+        5,
+        81,
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        1,
+        2,
+        3,
+        17,
+        7,
+        3,
+        61,
+        0,
+        3
+      ],
+      [
+        7,
+        8,
+        4,
+        2,
+        5,
+        1,
+        0,
+        0,
+        68,
+        5
+      ],
+      [
+        3,
+        16,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        6,
+        69
+      ]
+    ]
+  },
+  "retraining": {
+    "validation": {
+      "accuracy": 0.624,
+      "macro_recall": 0.624,
+      "target_recall": 0.43,
+      "per_class_recall": [
+        0.66,
+        0.71,
+        0.5,
+        0.43,
+        0.63,
+        0.51,
+        0.77,
+        0.62,
+        0.68,
+        0.73
+      ],
+      "confusion_matrix": [
+        [
+          66,
+          3,
+          4,
+          1,
+          2,
+          1,
+          1,
+          0,
+          15,
+          7
+        ],
+        [
+          6,
+          71,
+          3,
+          1,
+          0,
+          0,
+          2,
+          0,
+          3,
+          14
+        ],
+        [
+          8,
+          2,
+          50,
+          3,
+          18,
+          6,
+          9,
+          1,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          43,
+          5,
+          22,
+          10,
+          5,
+          1,
+          4
+        ],
+        [
+          4,
+          1,
+          4,
+          0,
+          63,
+          3,
+          14,
+          8,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          5,
+          19,
+          10,
+          51,
+          7,
+          6,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          6,
+          2,
+          77,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          4,
+          5,
+          15,
+          3,
+          4,
+          62,
+          2,
+          2
+        ],
+        [
+          9,
+          6,
+          5,
+          2,
+          5,
+          1,
+          1,
+          0,
+          68,
+          3
+        ],
+        [
+          1,
+          9,
+          0,
+          2,
+          1,
+          1,
+          3,
+          3,
+          7,
+          73
+        ]
+      ]
+    },
+    "seconds": 50.47061299695633,
+    "epochs": 20,
+    "optimizer": "Adam AMSGrad",
+    "learning_rate": 0.0001,
+    "checkpoint_sha256": "0629b1eb2ffaf67f88ec95f078871257248d57527e94504731d68f39066b45b1"
+  },
+  "fine_tuning": {
+    "validation": {
+      "accuracy": 0.592,
+      "macro_recall": 0.5920000000000001,
+      "target_recall": 0.28,
+      "per_class_recall": [
+        0.66,
+        0.67,
+        0.48,
+        0.28,
+        0.5,
+        0.61,
+        0.79,
+        0.66,
+        0.65,
+        0.62
+      ],
+      "confusion_matrix": [
+        [
+          66,
+          5,
+          3,
+          0,
+          2,
+          5,
+          1,
+          4,
+          11,
+          3
+        ],
+        [
+          4,
+          67,
+          7,
+          2,
+          1,
+          0,
+          3,
+          1,
+          2,
+          13
+        ],
+        [
+          5,
+          0,
+          48,
+          6,
+          12,
+          12,
+          8,
+          8,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          4,
+          28,
+          3,
+          33,
+          11,
+          12,
+          2,
+          3
+        ],
+        [
+          5,
+          3,
+          4,
+          3,
+          50,
+          5,
+          13,
+          17,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          6,
+          10,
+          8,
+          61,
+          7,
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          4,
+          5,
+          79,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          17,
+          6,
+          3,
+          66,
+          0,
+          1
+        ],
+        [
+          6,
+          9,
+          3,
+          0,
+          8,
+          4,
+          1,
+          1,
+          65,
+          3
+        ],
+        [
+          3,
+          15,
+          0,
+          2,
+          3,
+          1,
+          0,
+          7,
+          7,
+          62
+        ]
+      ]
+    },
+    "seconds": 4.411885006004013,
+    "epochs": 1,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "starting_weights": "source poisoned checkpoint",
+    "checkpoint_sha256": "842a2858e81a03a3fe90b5f8f7cd48dd231ec22ce2cbcd4b6807c8137e4426ae"
+  },
+  "timing_scope": "fit only; excludes validation, checkpoint I/O, model construction and data loading",
+  "limitations": [
+    "adapted runtime and short training schedule",
+    "validation only",
+    "retraining and fine-tuning do not share the two-round correction-draw budget",
+    "no certified forgetting"
+  ]
+}
