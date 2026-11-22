@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# run: 001_environment_2026-11-21
-# Diagnostics only: no installations or model training.
-python3 scripts/inspect_environment.py
-python3 scripts/inspect_accelerators.py
+# run: 002_setup_tf215_2026-11-21
+# Isolated setup + GPU and mathematical checks. No training in this job.
+bash scripts/setup_tf215.sh
+bash scripts/tf_python.sh scripts/check_tf215.py

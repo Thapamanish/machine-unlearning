@@ -44,9 +44,12 @@ def main():
     import numpy as np
     import tensorflow as tf
     from inspect_environment import inspect
+    from tf_runtime import configure
+    runtime = configure()
     from Applications.Poisoning.model import get_VGG_CIFAR10
     from Applications.Poisoning.poison.label_flip import flip_labels
     from Applications.Poisoning.unlearn.common import iter_approx_retraining
+    print("Runtime:", json.dumps(runtime), flush=True)
 
     # Keras fetches both official partitions. Discard test immediately; never evaluate it here.
     (images, labels), unused_official_test = tf.keras.datasets.cifar10.load_data()
@@ -95,10 +98,12 @@ def main():
     original_weights = model.get_weights()
     # Original sampler uses NumPy's legacy global RNG.
     np.random.seed(config["seed"])
+    repair_started = time.perf_counter()
     weights, diverged, authors_seconds = iter_approx_retraining(
         tf.constant(x), tf.constant(clean_y, dtype=tf.int32), model, vx, vy, poison_ids,
         order=1, steps=config["repair_steps"], tau=config["tau"],
         log_dir=str(args.output), verbose=True)
+    repair_wall_seconds = time.perf_counter() - repair_started
     model.set_weights(weights)
     if not all(np.isfinite(w).all() for w in weights):
         raise RuntimeError("Repair produced nonfinite weights")
@@ -108,10 +113,18 @@ def main():
     after = metrics(model)
     model.save_weights(str(args.output / "random_repaired.weights.h5"))
     manifest_hash = hashlib.sha256((args.output / "manifest.npz").read_bytes()).hexdigest()
+    checkpoint_hashes = {name: hashlib.sha256((args.output / name).read_bytes()).hexdigest()
+                         for name in ("poisoned.weights.h5", "random_repaired.weights.h5")}
+    # Compact diagnostics are copied through Git; full manifests/checkpoints remain remote.
+    (args.output / "metrics_steps.csv").write_text((args.output / "log_step.csv").read_text())
+    (args.output / "metrics_batches.csv").write_text((args.output / "log_batch.csv").read_text())
     result = {"status": "completed", "kind": "adapted_small_random_repair_pilot",
               "upstream_commit": revision, "config": config, "split": "validation_only",
               "manifest_sha256": manifest_hash, "poisoned": before, "random_repair": after,
               "training_seconds": train_seconds, "authors_repair_seconds": float(authors_seconds),
+              "repair_wall_seconds_including_validation": repair_wall_seconds,
+              "checkpoint_sha256": checkpoint_hashes, "runtime": runtime,
+              "parameter_count": model.count_params(),
               "diverged": bool(diverged), "changed_weight_indices": changed,
               "history": {k: [float(v) for v in vals] for k, vals in hist.history.items()},
               "limitations": ["one seed", "balanced pilot", "short training", "no retraining reference yet",
