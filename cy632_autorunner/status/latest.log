@@ -1,37 +1,3 @@
-            3685,
-            1817,
-            4425,
-            722,
-            4120,
-            3872,
-            3838,
-            551,
-            4171,
-            3443,
-            3784,
-            709,
-            115,
-            2041,
-            3998,
-            859,
-            1842,
-            3479,
-            2996,
-            3828,
-            2652,
-            4403,
-            2101,
-            361,
-            531,
-            4123,
-            2355,
-            274,
-            4170,
-            1781,
-            2927,
-            2361,
-            753,
-            4530,
             1980,
             2618,
             92,
@@ -398,3 +364,37 @@ Epoch 1/20
 2026-11-22 20:19:47.832204: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1795378789.464723   41944 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+72/72 - 8s - loss: 2.3360 - accuracy: 0.2622 - 8s/epoch - 105ms/step
+Epoch 2/20
+72/72 - 2s - loss: 1.7668 - accuracy: 0.4089 - 2s/epoch - 29ms/step
+Epoch 3/20
+72/72 - 2s - loss: 1.5394 - accuracy: 0.4778 - 2s/epoch - 29ms/step
+Epoch 4/20
+72/72 - 2s - loss: 1.3690 - accuracy: 0.5259 - 2s/epoch - 29ms/step
+Epoch 5/20
+72/72 - 2s - loss: 1.2391 - accuracy: 0.5702 - 2s/epoch - 29ms/step
+Epoch 6/20
+72/72 - 2s - loss: 1.1283 - accuracy: 0.5996 - 2s/epoch - 29ms/step
+Epoch 7/20
+72/72 - 2s - loss: 1.0210 - accuracy: 0.6459 - 2s/epoch - 29ms/step
+Epoch 8/20
+72/72 - 2s - loss: 0.9556 - accuracy: 0.6652 - 2s/epoch - 29ms/step
+Epoch 9/20
+72/72 - 2s - loss: 0.8886 - accuracy: 0.6880 - 2s/epoch - 29ms/step
+Epoch 10/20
+72/72 - 2s - loss: 0.8274 - accuracy: 0.7096 - 2s/epoch - 29ms/step
+Epoch 11/20
+72/72 - 2s - loss: 0.7844 - accuracy: 0.7250 - 2s/epoch - 29ms/step
+Epoch 12/20
+72/72 - 2s - loss: 0.6933 - accuracy: 0.7478 - 2s/epoch - 29ms/step
+Epoch 13/20
+72/72 - 2s - loss: 0.6585 - accuracy: 0.7678 - 2s/epoch - 29ms/step
+Epoch 14/20
+72/72 - 2s - loss: 0.5878 - accuracy: 0.7959 - 2s/epoch - 29ms/step
+Epoch 15/20
+72/72 - 2s - loss: 0.5495 - accuracy: 0.8115 - 2s/epoch - 29ms/step
+Epoch 16/20
+72/72 - 2s - loss: 0.5119 - accuracy: 0.8233 - 2s/epoch - 29ms/step
+Epoch 17/20
+72/72 - 2s - loss: 0.4770 - accuracy: 0.8357 - 2s/epoch - 29ms/step
+Epoch 18/20
