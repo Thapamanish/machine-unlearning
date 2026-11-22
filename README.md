@@ -23,7 +23,13 @@ bash scripts/tf_python.sh scripts/small_baseline.py \
   --config configs/small_baseline.json --output runs/pilot_001
 ```
 
+The exact installed package versions are in `requirements/tf215-lock.txt`. To verify saved checkpoints, run `bash scripts/tf_python.sh scripts/verify_pilot.py --run runs/pilot_001`.
+
 The runtime check verifies GPU execution, the authors’ first-order gradient against finite differences, and the update sign. The pilot saves its exact split/poison manifest, config, checkpoints, per-class recall, macro recall, accuracy, confusion matrices, training history, and repair time. Use a new output directory for a new run.
+
+## Pilot result
+
+Validation accuracy and macro recall: **48.1% → 49.8%** after two fixed repair rounds. Both saved checkpoints reproduced their metrics on reload. See [results and limitations](results/pilot_001/README.md).
 
 ## Evaluation plan
 
