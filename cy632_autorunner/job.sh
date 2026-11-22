@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# run: 007_paired_seeds_43_44_45
-# Six comparisons, one seed and condition per run. Validation only.
-for seed in 43 44 45; do
-  for condition in balanced imbalanced; do
-    output="aware_${condition}_${seed}"
-    bash scripts/tf_python.sh experiment/compare.py --condition "$condition" --seed "$seed" --output "runs/$output"
-    mkdir -p "results/$output"
-    cp "runs/$output/metrics.json" "results/$output/metrics.json"
-  done
-done
+# run: 008_references_imbalanced_42
+# One reference check paired to the existing imbalanced seed-42 checkpoint.
+bash scripts/tf_python.sh experiment/references.py --source runs/aware_imbalanced_42 --output runs/references_imbalanced_42
+mkdir -p results/references_imbalanced_42
+cp runs/references_imbalanced_42/metrics.json results/references_imbalanced_42/metrics.json
