@@ -40,3 +40,5 @@ Method and compatibility notes: [docs/INITIAL_AUDIT.md](docs/INITIAL_AUDIT.md). 
 ## Attribution
 
 The original source is downloaded unchanged into `upstream/MachineUnlearning` at commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2`. Its MIT license is retained there. This repository contains the experiment harness and configurations; it does not redistribute the dataset or trained weights.
+
+Four-seed paired validation comparisons, including retraining and fine-tuning, are available in [results/validation_comparison](results/validation_comparison/README.md). These are exploratory results with important design and timing limitations.
