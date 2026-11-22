@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# run: 006_class_aware_balanced_seed42
-# One balanced comparison; validation only.
-bash scripts/tf_python.sh experiment/compare.py --condition balanced --seed 42 --output runs/aware_balanced_42
-mkdir -p results/aware_balanced_42
-cp runs/aware_balanced_42/metrics.json results/aware_balanced_42/metrics.json
+# run: 007_paired_seeds_43_44_45
+# Six comparisons, one seed and condition per run. Validation only.
+for seed in 43 44 45; do
+  for condition in balanced imbalanced; do
+    output="aware_${condition}_${seed}"
+    bash scripts/tf_python.sh experiment/compare.py --condition "$condition" --seed "$seed" --output "runs/$output"
+    mkdir -p "results/$output"
+    cp "runs/$output/metrics.json" "results/$output/metrics.json"
+  done
+done
