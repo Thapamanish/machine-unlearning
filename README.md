@@ -2,13 +2,13 @@
 
 Research question: under a fixed repair budget, can class-aware correction batches improve repair of a poisoned minority class? Improvement and novelty are unconfirmed.
 
-Current stage: paper/source audit complete; remote hardware check and one small baseline are next. **No model experiment has run.** Read `PROJECT_CONTEXT.md` to resume and `docs/INITIAL_AUDIT.md` for findings and sources.
+Current stage: paper/source audit and remote GPU/environment check complete; a compatible isolated environment and one small baseline are next. **No model experiment has run.** Read `PROJECT_CONTEXT.md` to resume and `docs/INITIAL_AUDIT.md` for findings and sources.
 
 ## Coordinated execution
 
 Private repository: [Thapamanish/machine-unlearning](https://github.com/Thapamanish/machine-unlearning). Personal runner branch: `cy632/autorunner`. Read [the runner instructions](cy632_autorunner/README.md) for JupyterHub startup and submitting jobs. The new stdlib watcher implements the user's requested Git/job.sh workflow. It supersedes the initial scripts/auto_runner.py design.
 
-`cy632_autorunner/job.sh` is **IDLE**; no job is queued. After the user starts the remote watcher, submit only `python3 scripts/inspect_environment.py` first. Dependency commands will be selected from current GPU, Python, framework, and driver inspection. Historical A100 MIG hardware from Nov 9 is not confirmation of today's allocation. Keep DQN files/runner separate. The watcher refuses main and commits only its status directory on the dedicated branch.
+The remote watcher is connected. Its first diagnostic job completed with exit 0: Python 3.13.14, PyTorch 2.11.0+cu128, two visible A100 MIG devices (~9.5 GiB each), and a successful tiny CUDA computation. TensorFlow is absent. Evidence is archived under `docs/evidence/`. The unchanged diagnostic job hash prevents rerunning it; no installation or training is queued. Keep other projects' environments separate. The watcher refuses main and commits only its status directory on the dedicated branch.
 
 ## Small baseline, after preflight
 

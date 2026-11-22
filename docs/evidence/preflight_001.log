@@ -1,0 +1,40 @@
+
+[2026-11-22T02:41:39+00:00] Starting job 9245ed036224a22d17f16c907fc38732e4c33bf182683cc5669f2b8105df86fe
+{
+  "python": "3.13.14 | packaged by conda-forge | (main, Jun 12 2026, 09:50:25) [GCC 14.3.0]",
+  "executable": "/opt/conda/bin/python3",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "tensorflow": null,
+    "tensorflow-cpu": null,
+    "keras": null,
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "jupyterhub": "5.5.0"
+  },
+  "gpu": {
+    "available": true,
+    "output": "name, memory.total [MiB], driver_version\nNVIDIA A100 80GB PCIe, [Insufficient Permissions], 615.71.09\nNVIDIA A100 80GB PCIe, [Insufficient Permissions], 615.71.09",
+    "error": "",
+    "returncode": 0,
+    "device_list": "GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-0f651540-e647-dcc4-9e1a-897a8fd812af)\n  MIG 1g.10gb     Device  0: (UUID: MIG-728480b6-129c-5182-8902-f5866687a12c)\nGPU 1: NVIDIA A100 80GB PCIe (UUID: GPU-a0fcc171-26a3-240d-20b6-7364f4b2fb20)\n  MIG 1g.10gb     Device  0: (UUID: MIG-59b93e65-d45d-56cc-b7ab-1a508df9d03d)\n  MIG 1g.10gb     Device  1: (UUID: MIG-a3b2cf8d-339a-5911-a4e1-d4b6438c93f0)\n  MIG 1g.10gb     Device  2: (UUID: MIG-8aaaff57-fef8-5c91-9cd1-c908c8ce89b7)"
+  },
+  "cuda_visible_devices": "unset"
+}
+{
+  "interpreter": "/opt/conda/bin/python3",
+  "conda_environments": {
+    "exit_code": 0,
+    "stdout": "{\n  \"envs\": [\n    \"/home/jovyan/RL/CS654-Final-Project/.conda/cs654\",\n    \"/opt/conda\"\n  ],\n  \"envs_details\": {\n    \"/home/jovyan/RL/CS654-Final-Project/.conda/cs654\": {\n      \"name\": \"\",\n      \"created\": \"2026-11-16T06:42:00.655598+00:00\",\n      \"last_modified\": \"2026-11-16T06:42:00.654725+00:00\",\n      \"active\": false,\n      \"base\": false,\n      \"frozen\": false,\n      \"writable\": true\n    },\n    \"/opt/conda\": {\n      \"name\": \"base\",\n      \"created\": null,\n      \"last_modified\": \"2026-08-11T22:52:19+00:00\",\n      \"active\": true,\n      \"base\": true,\n      \"frozen\": false,\n      \"writable\": true\n    }\n  }\n}",
+    "stderr": ""
+  },
+  "torch": {
+    "exit_code": 0,
+    "stdout": "{\"version\": \"2.11.0+cu128\", \"compiled_cuda\": \"12.8\", \"cuda_available\": true, \"devices\": [{\"index\": 0, \"name\": \"NVIDIA A100 80GB PCIe MIG 1g.10gb\", \"memory_bytes\": 10200547328}, {\"index\": 1, \"name\": \"NVIDIA A100 80GB PCIe MIG 1g.10gb\", \"memory_bytes\": 10200547328}], \"tiny_matmul_sum\": 512.0}",
+    "stderr": ""
+  },
+  "tensorflow": "not installed"
+}
