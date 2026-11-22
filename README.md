@@ -6,14 +6,9 @@ Current stage: paper/source audit complete; remote hardware check and one small 
 
 ## Coordinated execution
 
-Recovered the earlier Git-based workflow from [the DQN runner](https://github.com/Thapamanish/breakout-dqn/blob/afd2cb0af83b1b412ade6d40496c002259948453/auto_runner.py). It was removed from current main; only main currently exists. This project's runner is a new implementation with two job types, explicit exit codes, no automatic checkpoint searches, no package installation, and no automatic GPU selection.
+Private repository: [Thapamanish/machine-unlearning](https://github.com/Thapamanish/machine-unlearning). Personal runner branch: `cy632/autorunner`. Read [the runner instructions](cy632_autorunner/README.md) for JupyterHub startup and submitting jobs. The new stdlib watcher implements the user's requested Git/job.sh workflow. It supersedes the initial scripts/auto_runner.py design.
 
-1. Use a dedicated **private CY632 repository** and a separate JupyterHub clone. Remote repository creation/publication is not yet performed. Keep existing DQN files and runner separate.
-2. In the JupyterHub clone, ensure Git read/write authentication is already configured. Do not paste credentials into chat or source files. Set repository-local Git author identity if not already configured.
-3. Run `python3 scripts/auto_runner.py --once`. The initial queue contains only an environment check. It writes `coordination/results/001_environment.log` and `state.json`, then commits and pushes those paths. Inspect those outputs before choosing dependencies or training.
-4. To listen for later jobs: `nohup python3 -u scripts/auto_runner.py > runner.log 2>&1 &`. A startup failure is visible in runner.log. Stop with Ctrl-C when foregrounded, or terminate its PID when backgrounded. Failed/interrupted jobs require a new job ID; they are never silently retried.
-
-The runner requires a clean dedicated clone, branch `main` by default, and one writer for results. It stops on Git conflicts. It commits only `coordination/results/`; data and weights stay on JupyterHub. Do not have another process write result files. Dependency commands will be selected after current GPU, Python, framework, and driver inspection. Historical A100 MIG hardware from Nov 9 is not confirmation of today's allocation.
+`cy632_autorunner/job.sh` is **IDLE**; no job is queued. After the user starts the remote watcher, submit only `python3 scripts/inspect_environment.py` first. Dependency commands will be selected from current GPU, Python, framework, and driver inspection. Historical A100 MIG hardware from Nov 9 is not confirmation of today's allocation. Keep DQN files/runner separate. The watcher refuses main and commits only its status directory on the dedicated branch.
 
 ## Small baseline, after preflight
 
@@ -25,8 +20,8 @@ Once the compatible environment is selected, run:
 python scripts/small_baseline.py --config configs/small_baseline.json --output runs/pilot_001
 ```
 
-Or explicitly append a `small_baseline` job to `coordination/jobs.json` with a new ID and `timeout_seconds` of at most 3600. None is queued now. We have no measured runtime estimate for the allocated device yet.
+Or place that command in `cy632_autorunner/job.sh` after environment inspection. None is queued now. We have no measured runtime estimate for the allocated device yet.
 
 The baseline checks the audited upstream revision and clean status; saves split/poison manifests, exact config, environment, poisoned/repaired checkpoints, validation confusion matrices, per-class recall, macro recall, accuracy, training history, and timing. The authors' repair timer includes scans/updates but subtracts some analysis; do not use it as the final fair end-to-end timing protocol. Retraining and fine-tuning references follow only after this baseline executes correctly. Pilot validation outcomes cannot establish the proposed extension's effectiveness.
 
-If transferring this workspace, preserve `upstream/MachineUnlearning` and its `.git` metadata, or recreate the clone at the audited commit. Upstream code is MIT licensed; its LICENSE is untouched. See `docs/AI_ASSISTANCE.md` for assistance disclosure.
+In a fresh clone, run `bash scripts/fetch_upstream.sh` to recreate the audited source checkout (excluded from this project's Git history). Upstream code is MIT licensed; its LICENSE is untouched. See `docs/AI_ASSISTANCE.md` for assistance disclosure.

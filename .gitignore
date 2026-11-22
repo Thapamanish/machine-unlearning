@@ -9,3 +9,4 @@ connection*.json
 coordination/.runner.lock
 runner.log
 upstream/
+logs/
