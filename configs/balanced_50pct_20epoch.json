@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "target_class": 3,
+  "flip_to_class": 5,
+  "train_per_majority_class": 500,
+  "train_target_imbalanced": 100,
+  "train_target_balanced": 500,
+  "validation_per_class": 100,
+  "poison_count": 250,
+  "epochs": 20,
+  "training_batch_size": 64,
+  "learning_rate": 0.0001,
+  "dense_units": 512,
+  "repair_rounds": 2,
+  "repair_batch_size": 512,
+  "target_fraction": 0.5,
+  "tau": 2e-05
+}
