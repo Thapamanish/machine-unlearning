@@ -1,33 +1,3 @@
-            509,
-            2072,
-            3735,
-            2333,
-            3980,
-            4679,
-            3044,
-            682,
-            1544,
-            1156,
-            3664,
-            744,
-            1539,
-            1613,
-            2492,
-            1794,
-            3680,
-            3796,
-            2177,
-            3144,
-            2822,
-            3758,
-            1750,
-            847,
-            2332,
-            2161,
-            1898,
-            4967,
-            382,
-            2233,
             3892,
             55,
             1648,
@@ -398,3 +368,33 @@ Epoch 2/20
 Epoch 3/20
 79/79 - 2s - loss: 1.5971 - accuracy: 0.4446 - 2s/epoch - 28ms/step
 Epoch 4/20
+79/79 - 2s - loss: 1.4503 - accuracy: 0.4910 - 2s/epoch - 28ms/step
+Epoch 5/20
+79/79 - 2s - loss: 1.3352 - accuracy: 0.5222 - 2s/epoch - 28ms/step
+Epoch 6/20
+79/79 - 2s - loss: 1.2260 - accuracy: 0.5664 - 2s/epoch - 28ms/step
+Epoch 7/20
+79/79 - 2s - loss: 1.1253 - accuracy: 0.6036 - 2s/epoch - 28ms/step
+Epoch 8/20
+79/79 - 2s - loss: 1.0730 - accuracy: 0.6226 - 2s/epoch - 28ms/step
+Epoch 9/20
+79/79 - 2s - loss: 0.9936 - accuracy: 0.6418 - 2s/epoch - 28ms/step
+Epoch 10/20
+79/79 - 2s - loss: 0.9194 - accuracy: 0.6780 - 2s/epoch - 28ms/step
+Epoch 11/20
+79/79 - 2s - loss: 0.8689 - accuracy: 0.6896 - 2s/epoch - 28ms/step
+Epoch 12/20
+79/79 - 2s - loss: 0.8290 - accuracy: 0.7124 - 2s/epoch - 28ms/step
+Epoch 13/20
+79/79 - 2s - loss: 0.7854 - accuracy: 0.7224 - 2s/epoch - 28ms/step
+Epoch 14/20
+79/79 - 2s - loss: 0.7181 - accuracy: 0.7510 - 2s/epoch - 28ms/step
+Epoch 15/20
+79/79 - 2s - loss: 0.6705 - accuracy: 0.7652 - 2s/epoch - 28ms/step
+Epoch 16/20
+79/79 - 2s - loss: 0.6360 - accuracy: 0.7854 - 2s/epoch - 28ms/step
+Epoch 17/20
+79/79 - 2s - loss: 0.5935 - accuracy: 0.7958 - 2s/epoch - 28ms/step
+Epoch 18/20
+79/79 - 2s - loss: 0.5355 - accuracy: 0.8176 - 2s/epoch - 28ms/step
+Epoch 19/20
