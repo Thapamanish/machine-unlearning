@@ -1,0 +1,5 @@
+{
+  "jobs": [
+    {"id": "001_environment", "type": "preflight", "timeout_seconds": 30}
+  ]
+}

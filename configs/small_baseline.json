@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "train_per_class": 500,
+  "validation_per_class": 100,
+  "poison_budget": 500,
+  "epochs": 5,
+  "batch_size": 64,
+  "repair_steps": 2,
+  "tau": 0.00002,
+  "dense_units": 512,
+  "learning_rate": 0.0001
+}
