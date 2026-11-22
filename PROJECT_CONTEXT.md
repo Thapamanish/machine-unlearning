@@ -19,3 +19,6 @@ Updated: 2026-11-21.
 - Retraining/fine-tuning references implemented in experiment/references.py; one imbalanced seed-42 check queued on the runner branch, results pending. Retraining uses five epochs on corrected data; fine-tuning uses one epoch of SGD 0.01 from the poisoned checkpoint. Timings are not workload matched to two-round repair.
 
 - Four-seed paired references completed. Validation mean cat recall, poisoned/retrained/fine-tuned/random/class-aware: balanced 24.0/28.0/28.25/36.0/41.0%; imbalanced 0.25/2.25/0.75/3.0/10.75%. Raw results, validation and timing caveats: results/validation_comparison/. Test remains untouched. Next: isolate poison-rate and imbalance effects, define validation-based tuning and fair timing before final evaluation.
+
+- Factorial 2x2 completed across seeds 42–45. Mean random -> class-aware cat recall: balanced 10% 36.0->41.0%, balanced 50% 35.25->54.5%, imbalanced 10% 3.25->11.5%, imbalanced 50% 3.0->10.75%. Balanced 50% dog recall declined 32.5->19.25%. See results/factorial_2x2/ for raw evidence and caveats.
+- Five- vs 20-epoch corrected-data retraining, seed 42: balanced cat 30->43%, macro 51.1->62.4%; imbalanced cat 1->6%, macro 51.0->60.4%. Five epochs insufficient as a settled reference; one seed, no convergence proof. Final test not evaluated.

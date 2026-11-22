@@ -66,7 +66,10 @@ def main():
     train = np.asarray(train); validation = np.asarray(validation)
     poison_candidates = np.flatnonzero(labels[train] == target)
     # Select from the same target-class prefix in both conditions.
-    poison = np.random.default_rng(seed + 1).choice(n_target if a.condition == 'imbalanced' else c['train_target_imbalanced'], c['poison_count'], replace=False)
+    # Preserve the earlier shared-prefix selection when possible; large balanced
+    # poison budgets also draw from the remaining target-class examples.
+    poison_pool = min(n_target, max(c['train_target_imbalanced'], c['poison_count']))
+    poison = np.random.default_rng(seed + 1).choice(poison_pool, c['poison_count'], replace=False)
     poison = poison_candidates[poison]
     order = rng.permutation(len(train)); train = train[order]
     poison = np.flatnonzero(np.isin(order, poison))
