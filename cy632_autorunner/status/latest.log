@@ -1,5 +1,400 @@
-
-[2026-11-22T19:00:11+00:00] Starting job 0459429b4b31afb78a91a121c211ab4698746d087e3c04ce1270fc842e7909fe
-2026-11-22 19:00:12.293443: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-2026-11-22 19:00:12.293502: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-2026-11-22 19:00:12.294720: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+            308,
+            25,
+            4203,
+            1059,
+            4612,
+            1100,
+            4813,
+            4748,
+            1942,
+            4687,
+            331,
+            2494,
+            2195,
+            4339,
+            3371,
+            3084,
+            1500,
+            1149,
+            2272,
+            1269,
+            4399,
+            1125,
+            4492,
+            2773,
+            3303,
+            2092,
+            1780,
+            3438,
+            235,
+            3739,
+            4688,
+            952,
+            4415,
+            4700,
+            1453,
+            2182,
+            2417,
+            4843,
+            2180,
+            2983,
+            3158,
+            2640,
+            3955,
+            826,
+            1108,
+            2340,
+            829,
+            1697,
+            4527,
+            2533,
+            3789,
+            4425,
+            537,
+            4812,
+            2940,
+            1220,
+            3110,
+            4756,
+            3105,
+            2865,
+            4888,
+            4238,
+            2469,
+            4935,
+            242,
+            228,
+            4585,
+            971,
+            3276,
+            4854,
+            1392,
+            2506,
+            4735,
+            3956,
+            4712,
+            4179,
+            272,
+            460,
+            3115,
+            4611,
+            3340,
+            3004,
+            2527,
+            2057,
+            2377,
+            3141,
+            3660,
+            2657,
+            2,
+            3331,
+            1212,
+            3947,
+            2618,
+            1873,
+            1695,
+            4808,
+            4212,
+            4280,
+            138,
+            4373,
+            2003,
+            758,
+            4945,
+            2804,
+            816,
+            2557,
+            2761,
+            2516,
+            2251,
+            4905,
+            4830,
+            2928,
+            3700,
+            3339,
+            84,
+            2671,
+            1488,
+            4798,
+            2571,
+            4993,
+            1730,
+            1577,
+            2205,
+            1771,
+            4768,
+            2751,
+            3118,
+            391,
+            2644,
+            2422,
+            3345,
+            4580,
+            2175,
+            234,
+            1177,
+            1238,
+            4073,
+            3683,
+            4508,
+            1347,
+            3719,
+            1261,
+            1218,
+            4622,
+            4230,
+            4537,
+            690,
+            3775,
+            588,
+            2561,
+            3556,
+            3517,
+            2880,
+            965,
+            2414,
+            751,
+            2622,
+            3519,
+            1188,
+            2627,
+            2612,
+            2342,
+            1809,
+            2027,
+            4423,
+            2997,
+            3480,
+            2161,
+            4804,
+            2720,
+            2135,
+            4821,
+            2262,
+            3059,
+            809,
+            879,
+            4697,
+            4601,
+            1831,
+            2507,
+            388,
+            4168,
+            933,
+            1571,
+            179,
+            4346,
+            2573,
+            4745,
+            4957,
+            2174,
+            4173,
+            104,
+            2732,
+            455,
+            4992,
+            4019,
+            357,
+            1825,
+            4709,
+            1546,
+            3398,
+            363,
+            268,
+            3574,
+            2091,
+            3887,
+            2884,
+            2975,
+            4242,
+            2604,
+            94,
+            4464,
+            4031,
+            4009,
+            1802,
+            2397,
+            3619,
+            4542,
+            2781,
+            2118,
+            3678,
+            1778,
+            1235,
+            1241,
+            180,
+            4587,
+            241,
+            4770,
+            2487,
+            4623,
+            3211,
+            3397,
+            2679,
+            3336,
+            1747,
+            2172,
+            2767,
+            4667,
+            4337,
+            1807,
+            4133,
+            3884,
+            625,
+            660,
+            122,
+            248,
+            2602,
+            3301,
+            3237
+          ]
+        }
+      ],
+      "total_draws": 1024,
+      "unique_draws": 881,
+      "repeated_draws": 143
+    }
+  },
+  "limitations": [
+    "adapted original random repair loop",
+    "validation only",
+    "no retraining or fine-tuning baseline",
+    "no certified forgetting"
+  ]
+}
+2026-11-22 19:00:38.750445: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-22 19:00:38.750533: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-22 19:00:38.751728: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+WARNING:absl:Skipping variable loading for optimizer 'Adam', because it has 1 variables whereas the saved optimizer has 91 variables. 
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+Epoch 1/5
+2026-11-22 19:00:44.204619: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795374045.831005   15653 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
