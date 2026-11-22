@@ -1,0 +1,12 @@
+{
+  "rule": "maximize mean validation macro recall across two conditions and four seeds; earliest tie",
+  "scores": {
+    "5": 0.49725,
+    "10": 0.545125,
+    "15": 0.570625,
+    "20": 0.5902499999999999
+  },
+  "selected_epochs": 20,
+  "n_curves": 8,
+  "test_evaluated": false
+}

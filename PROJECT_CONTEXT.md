@@ -22,3 +22,5 @@ Updated: 2026-11-21.
 
 - Factorial 2x2 completed across seeds 42–45. Mean random -> class-aware cat recall: balanced 10% 36.0->41.0%, balanced 50% 35.25->54.5%, imbalanced 10% 3.25->11.5%, imbalanced 50% 3.0->10.75%. Balanced 50% dog recall declined 32.5->19.25%. See results/factorial_2x2/ for raw evidence and caveats.
 - Five- vs 20-epoch corrected-data retraining, seed 42: balanced cat 30->43%, macro 51.1->62.4%; imbalanced cat 1->6%, macro 51.0->60.4%. Five epochs insufficient as a settled reference; one seed, no convergence proof. Final test not evaluated.
+
+- Shared schedule selected using 8 corrected-data validation curves (four seeds, both conditions), predeclared candidates 5/10/15/20: mean macro recall 0.49725/0.545125/0.570625/0.59025; selected 20 epochs. Curves and selection: results/schedule_selection/. Validation selection is exploratory, final test untouched. Matched 20-epoch factorial job 012 queued; results pending. Check runner status on user request.
