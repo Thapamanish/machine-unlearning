@@ -1,42 +1,3 @@
-        6
-      ],
-      [
-        12,
-        5,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0,
-        68,
-        10
-      ],
-      [
-        2,
-        15,
-        2,
-        0,
-        0,
-        0,
-        9,
-        7,
-        6,
-        59
-      ]
-    ]
-  },
-  "retraining": {
-    "validation": {
-      "accuracy": 0.477,
-      "macro_recall": 0.477,
-      "target_recall": 0.03,
-      "per_class_recall": [
-        0.61,
-        0.4,
-        0.29,
-        0.03,
-        0.5,
         0.51,
         0.6,
         0.6,
@@ -398,3 +359,42 @@ Epoch 1/20
 2026-11-22 19:07:15.737013: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1795374437.743178   24834 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+validation_epoch {"epoch": 1, "cat_recall": 0.24, "macro_recall": 0.269, "accuracy": 0.269, "loss": 2.3390703201293945}
+79/79 - 9s - loss: 2.3391 - accuracy: 0.2510 - 9s/epoch - 111ms/step
+Epoch 2/20
+validation_epoch {"epoch": 2, "cat_recall": 0.18, "macro_recall": 0.399, "accuracy": 0.399, "loss": 1.7982033491134644}
+79/79 - 2s - loss: 1.7982 - accuracy: 0.3896 - 2s/epoch - 31ms/step
+Epoch 3/20
+validation_epoch {"epoch": 3, "cat_recall": 0.22, "macro_recall": 0.4720000000000001, "accuracy": 0.472, "loss": 1.6171716451644897}
+79/79 - 2s - loss: 1.6172 - accuracy: 0.4426 - 2s/epoch - 31ms/step
+Epoch 4/20
+validation_epoch {"epoch": 4, "cat_recall": 0.23, "macro_recall": 0.484, "accuracy": 0.484, "loss": 1.4440431594848633}
+79/79 - 2s - loss: 1.4440 - accuracy: 0.4914 - 2s/epoch - 30ms/step
+Epoch 5/20
+validation_epoch {"epoch": 5, "cat_recall": 0.3, "macro_recall": 0.511, "accuracy": 0.511, "loss": 1.3300639390945435}
+79/79 - 2s - loss: 1.3301 - accuracy: 0.5348 - 2s/epoch - 31ms/step
+Epoch 6/20
+validation_epoch {"epoch": 6, "cat_recall": 0.31, "macro_recall": 0.5160000000000001, "accuracy": 0.516, "loss": 1.224289894104004}
+79/79 - 3s - loss: 1.2243 - accuracy: 0.5708 - 3s/epoch - 33ms/step
+Epoch 7/20
+validation_epoch {"epoch": 7, "cat_recall": 0.22, "macro_recall": 0.5469999999999999, "accuracy": 0.547, "loss": 1.147039771080017}
+79/79 - 2s - loss: 1.1470 - accuracy: 0.5890 - 2s/epoch - 31ms/step
+Epoch 8/20
+validation_epoch {"epoch": 8, "cat_recall": 0.29, "macro_recall": 0.5449999999999999, "accuracy": 0.545, "loss": 1.051641583442688}
+79/79 - 2s - loss: 1.0516 - accuracy: 0.6274 - 2s/epoch - 31ms/step
+Epoch 9/20
+validation_epoch {"epoch": 9, "cat_recall": 0.34, "macro_recall": 0.549, "accuracy": 0.549, "loss": 0.9636020660400391}
+79/79 - 2s - loss: 0.9636 - accuracy: 0.6646 - 2s/epoch - 31ms/step
+Epoch 10/20
+validation_epoch {"epoch": 10, "cat_recall": 0.39, "macro_recall": 0.5609999999999999, "accuracy": 0.561, "loss": 0.9156662821769714}
+79/79 - 2s - loss: 0.9157 - accuracy: 0.6728 - 2s/epoch - 31ms/step
+Epoch 11/20
+validation_epoch {"epoch": 11, "cat_recall": 0.31, "macro_recall": 0.562, "accuracy": 0.562, "loss": 0.8558287024497986}
+79/79 - 2s - loss: 0.8558 - accuracy: 0.6958 - 2s/epoch - 30ms/step
+Epoch 12/20
+validation_epoch {"epoch": 12, "cat_recall": 0.37, "macro_recall": 0.5840000000000001, "accuracy": 0.584, "loss": 0.7955740690231323}
+79/79 - 2s - loss: 0.7956 - accuracy: 0.7176 - 2s/epoch - 30ms/step
+Epoch 13/20
+validation_epoch {"epoch": 13, "cat_recall": 0.43, "macro_recall": 0.58, "accuracy": 0.58, "loss": 0.7336424589157104}
+79/79 - 2s - loss: 0.7336 - accuracy: 0.7452 - 2s/epoch - 30ms/step
+Epoch 14/20
