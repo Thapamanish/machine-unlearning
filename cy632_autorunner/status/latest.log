@@ -1,34 +1,3 @@
-        0,
-        2,
-        0,
-        81,
-        4
-      ],
-      [
-        5,
-        11,
-        1,
-        0,
-        3,
-        0,
-        4,
-        2,
-        1,
-        73
-      ]
-    ]
-  },
-  "retraining": {
-    "validation": {
-      "accuracy": 0.581,
-      "macro_recall": 0.5810000000000001,
-      "target_recall": 0.04,
-      "per_class_recall": [
-        0.51,
-        0.74,
-        0.5,
-        0.04,
-        0.67,
         0.51,
         0.71,
         0.66,
@@ -398,3 +367,34 @@ Epoch 3/20
 Epoch 4/20
 79/79 - 2s - loss: 1.4563 - accuracy: 0.4836 - 2s/epoch - 28ms/step
 Epoch 5/20
+79/79 - 2s - loss: 1.3236 - accuracy: 0.5314 - 2s/epoch - 28ms/step
+Epoch 6/20
+79/79 - 2s - loss: 1.2222 - accuracy: 0.5670 - 2s/epoch - 28ms/step
+Epoch 7/20
+79/79 - 2s - loss: 1.1091 - accuracy: 0.6162 - 2s/epoch - 28ms/step
+Epoch 8/20
+79/79 - 2s - loss: 1.0584 - accuracy: 0.6342 - 2s/epoch - 28ms/step
+Epoch 9/20
+79/79 - 2s - loss: 0.9983 - accuracy: 0.6462 - 2s/epoch - 28ms/step
+Epoch 10/20
+79/79 - 2s - loss: 0.9361 - accuracy: 0.6750 - 2s/epoch - 28ms/step
+Epoch 11/20
+79/79 - 2s - loss: 0.8656 - accuracy: 0.6908 - 2s/epoch - 28ms/step
+Epoch 12/20
+79/79 - 2s - loss: 0.8337 - accuracy: 0.7014 - 2s/epoch - 28ms/step
+Epoch 13/20
+79/79 - 2s - loss: 0.7741 - accuracy: 0.7260 - 2s/epoch - 28ms/step
+Epoch 14/20
+79/79 - 2s - loss: 0.7194 - accuracy: 0.7494 - 2s/epoch - 28ms/step
+Epoch 15/20
+79/79 - 2s - loss: 0.6593 - accuracy: 0.7692 - 2s/epoch - 28ms/step
+Epoch 16/20
+79/79 - 2s - loss: 0.6455 - accuracy: 0.7768 - 2s/epoch - 28ms/step
+Epoch 17/20
+79/79 - 2s - loss: 0.5949 - accuracy: 0.7970 - 2s/epoch - 28ms/step
+Epoch 18/20
+79/79 - 2s - loss: 0.5392 - accuracy: 0.8160 - 2s/epoch - 28ms/step
+Epoch 19/20
+79/79 - 2s - loss: 0.5237 - accuracy: 0.8242 - 2s/epoch - 28ms/step
+Epoch 20/20
+79/79 - 2s - loss: 0.4812 - accuracy: 0.8392 - 2s/epoch - 28ms/step
