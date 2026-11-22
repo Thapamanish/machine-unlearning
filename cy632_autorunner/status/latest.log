@@ -1,265 +1,3 @@
-                                                                 
- conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
-                                                                 
- batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
- chNormalization)                                                
-                                                                 
- max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
- D)                                                              
-                                                                 
- dropout (Dropout)           (None, 16, 16, 128)       0         
-                                                                 
- conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
-                                                                 
- batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
- chNormalization)                                                
-                                                                 
- conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
-                                                                 
- batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
- chNormalization)                                                
-                                                                 
- max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
- g2D)                                                            
-                                                                 
- dropout_1 (Dropout)         (None, 8, 8, 128)         0         
-                                                                 
- conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
-                                                                 
- batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
- chNormalization)                                                
-                                                                 
- conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
-                                                                 
- batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
- chNormalization)                                                
-                                                                 
- max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
- g2D)                                                            
-                                                                 
- dropout_2 (Dropout)         (None, 4, 4, 128)         0         
-                                                                 
- flatten (Flatten)           (None, 2048)              0         
-                                                                 
- dense (Dense)               (None, 512)               1049088   
-                                                                 
- batch_normalization_6 (Bat  (None, 512)               2048      
- chNormalization)                                                
-                                                                 
- dense_1 (Dense)             (None, 10)                5130      
-                                                                 
-=================================================================
-Total params: 1800842 (6.87 MB)
-Trainable params: 1798282 (6.86 MB)
-Non-trainable params: 2560 (10.00 KB)
-_________________________________________________________________
-None
-Epoch 1/20
-2026-11-22 20:00:44.104760: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1795377646.128002   30325 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-validation_epoch {"epoch": 1, "cat_recall": 0.26, "macro_recall": 0.21800000000000003, "accuracy": 0.218, "loss": 2.325366973876953}
-72/72 - 9s - loss: 2.3254 - accuracy: 0.2602 - 9s/epoch - 121ms/step
-Epoch 2/20
-validation_epoch {"epoch": 2, "cat_recall": 0.05, "macro_recall": 0.359, "accuracy": 0.359, "loss": 1.778723120689392}
-72/72 - 2s - loss: 1.7787 - accuracy: 0.3998 - 2s/epoch - 31ms/step
-Epoch 3/20
-validation_epoch {"epoch": 3, "cat_recall": 0.01, "macro_recall": 0.44000000000000006, "accuracy": 0.44, "loss": 1.543238878250122}
-72/72 - 2s - loss: 1.5432 - accuracy: 0.4785 - 2s/epoch - 31ms/step
-Epoch 4/20
-validation_epoch {"epoch": 4, "cat_recall": 0.02, "macro_recall": 0.45, "accuracy": 0.45, "loss": 1.3539756536483765}
-72/72 - 2s - loss: 1.3540 - accuracy: 0.5317 - 2s/epoch - 31ms/step
-Epoch 5/20
-validation_epoch {"epoch": 5, "cat_recall": 0.02, "macro_recall": 0.4760000000000001, "accuracy": 0.476, "loss": 1.2342174053192139}
-72/72 - 2s - loss: 1.2342 - accuracy: 0.5785 - 2s/epoch - 31ms/step
-Epoch 6/20
-validation_epoch {"epoch": 6, "cat_recall": 0.02, "macro_recall": 0.483, "accuracy": 0.483, "loss": 1.1329542398452759}
-72/72 - 2s - loss: 1.1330 - accuracy: 0.5967 - 2s/epoch - 31ms/step
-Epoch 7/20
-validation_epoch {"epoch": 7, "cat_recall": 0.04, "macro_recall": 0.515, "accuracy": 0.515, "loss": 1.0201938152313232}
-72/72 - 2s - loss: 1.0202 - accuracy: 0.6413 - 2s/epoch - 31ms/step
-Epoch 8/20
-validation_epoch {"epoch": 8, "cat_recall": 0.01, "macro_recall": 0.5199999999999999, "accuracy": 0.52, "loss": 0.9433187246322632}
-72/72 - 2s - loss: 0.9433 - accuracy: 0.6735 - 2s/epoch - 31ms/step
-Epoch 9/20
-validation_epoch {"epoch": 9, "cat_recall": 0.02, "macro_recall": 0.534, "accuracy": 0.534, "loss": 0.8712026476860046}
-72/72 - 2s - loss: 0.8712 - accuracy: 0.6987 - 2s/epoch - 31ms/step
-Epoch 10/20
-validation_epoch {"epoch": 10, "cat_recall": 0.03, "macro_recall": 0.526, "accuracy": 0.526, "loss": 0.8001272678375244}
-72/72 - 2s - loss: 0.8001 - accuracy: 0.7217 - 2s/epoch - 31ms/step
-Epoch 11/20
-validation_epoch {"epoch": 11, "cat_recall": 0.05, "macro_recall": 0.5429999999999999, "accuracy": 0.543, "loss": 0.7321141362190247}
-72/72 - 2s - loss: 0.7321 - accuracy: 0.7517 - 2s/epoch - 31ms/step
-Epoch 12/20
-validation_epoch {"epoch": 12, "cat_recall": 0.02, "macro_recall": 0.5509999999999999, "accuracy": 0.551, "loss": 0.6799153685569763}
-72/72 - 2s - loss: 0.6799 - accuracy: 0.7717 - 2s/epoch - 31ms/step
-Epoch 13/20
-validation_epoch {"epoch": 13, "cat_recall": 0.02, "macro_recall": 0.5700000000000001, "accuracy": 0.57, "loss": 0.6251266598701477}
-72/72 - 2s - loss: 0.6251 - accuracy: 0.7848 - 2s/epoch - 31ms/step
-Epoch 14/20
-validation_epoch {"epoch": 14, "cat_recall": 0.03, "macro_recall": 0.562, "accuracy": 0.562, "loss": 0.5794948935508728}
-72/72 - 2s - loss: 0.5795 - accuracy: 0.8017 - 2s/epoch - 31ms/step
-Epoch 15/20
-validation_epoch {"epoch": 15, "cat_recall": 0.02, "macro_recall": 0.565, "accuracy": 0.565, "loss": 0.5311548709869385}
-72/72 - 2s - loss: 0.5312 - accuracy: 0.8235 - 2s/epoch - 31ms/step
-Epoch 16/20
-validation_epoch {"epoch": 16, "cat_recall": 0.03, "macro_recall": 0.5660000000000001, "accuracy": 0.566, "loss": 0.4859304428100586}
-72/72 - 2s - loss: 0.4859 - accuracy: 0.8354 - 2s/epoch - 31ms/step
-Epoch 17/20
-validation_epoch {"epoch": 17, "cat_recall": 0.03, "macro_recall": 0.5660000000000001, "accuracy": 0.566, "loss": 0.4542008638381958}
-72/72 - 2s - loss: 0.4542 - accuracy: 0.8530 - 2s/epoch - 31ms/step
-Epoch 18/20
-validation_epoch {"epoch": 18, "cat_recall": 0.03, "macro_recall": 0.578, "accuracy": 0.578, "loss": 0.43148407340049744}
-72/72 - 2s - loss: 0.4315 - accuracy: 0.8561 - 2s/epoch - 31ms/step
-Epoch 19/20
-validation_epoch {"epoch": 19, "cat_recall": 0.05, "macro_recall": 0.5799999999999998, "accuracy": 0.58, "loss": 0.39621487259864807}
-72/72 - 2s - loss: 0.3962 - accuracy: 0.8689 - 2s/epoch - 32ms/step
-Epoch 20/20
-validation_epoch {"epoch": 20, "cat_recall": 0.04, "macro_recall": 0.5810000000000001, "accuracy": 0.581, "loss": 0.3711880147457123}
-72/72 - 2s - loss: 0.3712 - accuracy: 0.8830 - 2s/epoch - 33ms/step
-{
-  "status": "completed",
-  "condition": "imbalanced",
-  "seed": 44,
-  "source_manifest_sha256": "90c683f3dc695a7c2d4540e79f59b2355b086852d9f3e61bde2fe04e22993e99",
-  "epochs": 20,
-  "validation_curve": [
-    {
-      "epoch": 1,
-      "cat_recall": 0.26,
-      "macro_recall": 0.21800000000000003,
-      "accuracy": 0.218,
-      "loss": 2.325366973876953
-    },
-    {
-      "epoch": 2,
-      "cat_recall": 0.05,
-      "macro_recall": 0.359,
-      "accuracy": 0.359,
-      "loss": 1.778723120689392
-    },
-    {
-      "epoch": 3,
-      "cat_recall": 0.01,
-      "macro_recall": 0.44000000000000006,
-      "accuracy": 0.44,
-      "loss": 1.543238878250122
-    },
-    {
-      "epoch": 4,
-      "cat_recall": 0.02,
-      "macro_recall": 0.45,
-      "accuracy": 0.45,
-      "loss": 1.3539756536483765
-    },
-    {
-      "epoch": 5,
-      "cat_recall": 0.02,
-      "macro_recall": 0.4760000000000001,
-      "accuracy": 0.476,
-      "loss": 1.2342174053192139
-    },
-    {
-      "epoch": 6,
-      "cat_recall": 0.02,
-      "macro_recall": 0.483,
-      "accuracy": 0.483,
-      "loss": 1.1329542398452759
-    },
-    {
-      "epoch": 7,
-      "cat_recall": 0.04,
-      "macro_recall": 0.515,
-      "accuracy": 0.515,
-      "loss": 1.0201938152313232
-    },
-    {
-      "epoch": 8,
-      "cat_recall": 0.01,
-      "macro_recall": 0.5199999999999999,
-      "accuracy": 0.52,
-      "loss": 0.9433187246322632
-    },
-    {
-      "epoch": 9,
-      "cat_recall": 0.02,
-      "macro_recall": 0.534,
-      "accuracy": 0.534,
-      "loss": 0.8712026476860046
-    },
-    {
-      "epoch": 10,
-      "cat_recall": 0.03,
-      "macro_recall": 0.526,
-      "accuracy": 0.526,
-      "loss": 0.8001272678375244
-    },
-    {
-      "epoch": 11,
-      "cat_recall": 0.05,
-      "macro_recall": 0.5429999999999999,
-      "accuracy": 0.543,
-      "loss": 0.7321141362190247
-    },
-    {
-      "epoch": 12,
-      "cat_recall": 0.02,
-      "macro_recall": 0.5509999999999999,
-      "accuracy": 0.551,
-      "loss": 0.6799153685569763
-    },
-    {
-      "epoch": 13,
-      "cat_recall": 0.02,
-      "macro_recall": 0.5700000000000001,
-      "accuracy": 0.57,
-      "loss": 0.6251266598701477
-    },
-    {
-      "epoch": 14,
-      "cat_recall": 0.03,
-      "macro_recall": 0.562,
-      "accuracy": 0.562,
-      "loss": 0.5794948935508728
-    },
-    {
-      "epoch": 15,
-      "cat_recall": 0.02,
-      "macro_recall": 0.565,
-      "accuracy": 0.565,
-      "loss": 0.5311548709869385
-    },
-    {
-      "epoch": 16,
-      "cat_recall": 0.03,
-      "macro_recall": 0.5660000000000001,
-      "accuracy": 0.566,
-      "loss": 0.4859304428100586
-    },
-    {
-      "epoch": 17,
-      "cat_recall": 0.03,
-      "macro_recall": 0.5660000000000001,
-      "accuracy": 0.566,
-      "loss": 0.4542008638381958
-    },
-    {
-      "epoch": 18,
-      "cat_recall": 0.03,
-      "macro_recall": 0.578,
-      "accuracy": 0.578,
-      "loss": 0.43148407340049744
-    },
-    {
-      "epoch": 19,
-      "cat_recall": 0.05,
-      "macro_recall": 0.5799999999999998,
-      "accuracy": 0.58,
-      "loss": 0.39621487259864807
-    },
-    {
-      "epoch": 20,
-      "cat_recall": 0.04,
       "macro_recall": 0.5810000000000001,
       "accuracy": 0.581,
       "loss": 0.3711880147457123
@@ -398,3 +136,265 @@ Epoch 18/20
 validation_epoch {"epoch": 18, "cat_recall": 0.4, "macro_recall": 0.586, "accuracy": 0.586, "loss": 0.5355454087257385}
 79/79 - 3s - loss: 0.5355 - accuracy: 0.8176 - 3s/epoch - 32ms/step
 Epoch 19/20
+validation_epoch {"epoch": 19, "cat_recall": 0.45, "macro_recall": 0.5650000000000001, "accuracy": 0.565, "loss": 0.5263763666152954}
+79/79 - 3s - loss: 0.5264 - accuracy: 0.8194 - 3s/epoch - 36ms/step
+Epoch 20/20
+validation_epoch {"epoch": 20, "cat_recall": 0.45, "macro_recall": 0.587, "accuracy": 0.587, "loss": 0.47675323486328125}
+79/79 - 3s - loss: 0.4768 - accuracy: 0.8372 - 3s/epoch - 32ms/step
+{
+  "status": "completed",
+  "condition": "balanced",
+  "seed": 45,
+  "source_manifest_sha256": "a9a5310907274eb4e79ae12a9bf872676802066ef69a015811e47a0f11f2b576",
+  "epochs": 20,
+  "validation_curve": [
+    {
+      "epoch": 1,
+      "cat_recall": 0.23,
+      "macro_recall": 0.192,
+      "accuracy": 0.192,
+      "loss": 2.337427854537964
+    },
+    {
+      "epoch": 2,
+      "cat_recall": 0.28,
+      "macro_recall": 0.386,
+      "accuracy": 0.386,
+      "loss": 1.8313279151916504
+    },
+    {
+      "epoch": 3,
+      "cat_recall": 0.26,
+      "macro_recall": 0.434,
+      "accuracy": 0.434,
+      "loss": 1.5970968008041382
+    },
+    {
+      "epoch": 4,
+      "cat_recall": 0.29,
+      "macro_recall": 0.4720000000000001,
+      "accuracy": 0.472,
+      "loss": 1.450256109237671
+    },
+    {
+      "epoch": 5,
+      "cat_recall": 0.3,
+      "macro_recall": 0.495,
+      "accuracy": 0.495,
+      "loss": 1.3352400064468384
+    },
+    {
+      "epoch": 6,
+      "cat_recall": 0.3,
+      "macro_recall": 0.515,
+      "accuracy": 0.515,
+      "loss": 1.2260178327560425
+    },
+    {
+      "epoch": 7,
+      "cat_recall": 0.32,
+      "macro_recall": 0.5229999999999999,
+      "accuracy": 0.523,
+      "loss": 1.1252954006195068
+    },
+    {
+      "epoch": 8,
+      "cat_recall": 0.33,
+      "macro_recall": 0.526,
+      "accuracy": 0.526,
+      "loss": 1.0730100870132446
+    },
+    {
+      "epoch": 9,
+      "cat_recall": 0.41,
+      "macro_recall": 0.548,
+      "accuracy": 0.548,
+      "loss": 0.993584156036377
+    },
+    {
+      "epoch": 10,
+      "cat_recall": 0.32,
+      "macro_recall": 0.543,
+      "accuracy": 0.543,
+      "loss": 0.9193735122680664
+    },
+    {
+      "epoch": 11,
+      "cat_recall": 0.33,
+      "macro_recall": 0.5399999999999999,
+      "accuracy": 0.54,
+      "loss": 0.8688879013061523
+    },
+    {
+      "epoch": 12,
+      "cat_recall": 0.36,
+      "macro_recall": 0.5399999999999999,
+      "accuracy": 0.54,
+      "loss": 0.8289886713027954
+    },
+    {
+      "epoch": 13,
+      "cat_recall": 0.42,
+      "macro_recall": 0.568,
+      "accuracy": 0.568,
+      "loss": 0.7854024171829224
+    },
+    {
+      "epoch": 14,
+      "cat_recall": 0.42,
+      "macro_recall": 0.575,
+      "accuracy": 0.575,
+      "loss": 0.7180872559547424
+    },
+    {
+      "epoch": 15,
+      "cat_recall": 0.49,
+      "macro_recall": 0.559,
+      "accuracy": 0.559,
+      "loss": 0.67046719789505
+    },
+    {
+      "epoch": 16,
+      "cat_recall": 0.36,
+      "macro_recall": 0.554,
+      "accuracy": 0.554,
+      "loss": 0.6359550952911377
+    },
+    {
+      "epoch": 17,
+      "cat_recall": 0.41,
+      "macro_recall": 0.572,
+      "accuracy": 0.572,
+      "loss": 0.5935002565383911
+    },
+    {
+      "epoch": 18,
+      "cat_recall": 0.4,
+      "macro_recall": 0.586,
+      "accuracy": 0.586,
+      "loss": 0.5355454087257385
+    },
+    {
+      "epoch": 19,
+      "cat_recall": 0.45,
+      "macro_recall": 0.5650000000000001,
+      "accuracy": 0.565,
+      "loss": 0.5263763666152954
+    },
+    {
+      "epoch": 20,
+      "cat_recall": 0.45,
+      "macro_recall": 0.587,
+      "accuracy": 0.587,
+      "loss": 0.47675323486328125
+    }
+  ],
+  "wall_seconds_including_validation": 55.34186994493939,
+  "final_test_evaluated": false,
+  "limitations": [
+    "validation examined each epoch",
+    "one seed per condition",
+    "not a convergence proof"
+  ]
+}
+2026-11-22 20:02:33.298155: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-22 20:02:33.298219: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-22 20:02:33.299422: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ conv2d (Conv2D)             (None, 32, 32, 128)       3584      
+                                                                 
+ batch_normalization (Batch  (None, 32, 32, 128)       512       
+ Normalization)                                                  
+                                                                 
+ conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
+                                                                 
+ batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
+ D)                                                              
+                                                                 
+ dropout (Dropout)           (None, 16, 16, 128)       0         
+                                                                 
+ conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
+                                                                 
+ batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_1 (Dropout)         (None, 8, 8, 128)         0         
+                                                                 
+ conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
+                                                                 
+ batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
+ chNormalization)                                                
+                                                                 
+ max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
+ g2D)                                                            
+                                                                 
+ dropout_2 (Dropout)         (None, 4, 4, 128)         0         
+                                                                 
+ flatten (Flatten)           (None, 2048)              0         
+                                                                 
+ dense (Dense)               (None, 512)               1049088   
+                                                                 
+ batch_normalization_6 (Bat  (None, 512)               2048      
+ chNormalization)                                                
+                                                                 
+ dense_1 (Dense)             (None, 10)                5130      
+                                                                 
+=================================================================
+Total params: 1800842 (6.87 MB)
+Trainable params: 1798282 (6.86 MB)
+Non-trainable params: 2560 (10.00 KB)
+_________________________________________________________________
+None
+Epoch 1/20
+2026-11-22 20:02:38.124873: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795377760.141980   31783 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+validation_epoch {"epoch": 1, "cat_recall": 0.0, "macro_recall": 0.179, "accuracy": 0.179, "loss": 2.2982537746429443}
+72/72 - 8s - loss: 2.2983 - accuracy: 0.2585 - 8s/epoch - 114ms/step
+Epoch 2/20
+validation_epoch {"epoch": 2, "cat_recall": 0.0, "macro_recall": 0.318, "accuracy": 0.318, "loss": 1.77130126953125}
+72/72 - 2s - loss: 1.7713 - accuracy: 0.4007 - 2s/epoch - 31ms/step
+Epoch 3/20
+validation_epoch {"epoch": 3, "cat_recall": 0.01, "macro_recall": 0.381, "accuracy": 0.381, "loss": 1.5275909900665283}
+72/72 - 2s - loss: 1.5276 - accuracy: 0.4720 - 2s/epoch - 31ms/step
+Epoch 4/20
+validation_epoch {"epoch": 4, "cat_recall": 0.01, "macro_recall": 0.43500000000000005, "accuracy": 0.435, "loss": 1.380474328994751}
+72/72 - 2s - loss: 1.3805 - accuracy: 0.5257 - 2s/epoch - 31ms/step
+Epoch 5/20
+validation_epoch {"epoch": 5, "cat_recall": 0.03, "macro_recall": 0.477, "accuracy": 0.477, "loss": 1.2372033596038818}
+72/72 - 2s - loss: 1.2372 - accuracy: 0.5720 - 2s/epoch - 31ms/step
+Epoch 6/20
+validation_epoch {"epoch": 6, "cat_recall": 0.06, "macro_recall": 0.485, "accuracy": 0.485, "loss": 1.1422080993652344}
+72/72 - 2s - loss: 1.1422 - accuracy: 0.6026 - 2s/epoch - 31ms/step
+Epoch 7/20
+validation_epoch {"epoch": 7, "cat_recall": 0.04, "macro_recall": 0.49800000000000005, "accuracy": 0.498, "loss": 1.0600674152374268}
+72/72 - 2s - loss: 1.0601 - accuracy: 0.6280 - 2s/epoch - 31ms/step
+Epoch 8/20
+validation_epoch {"epoch": 8, "cat_recall": 0.05, "macro_recall": 0.5189999999999999, "accuracy": 0.519, "loss": 0.9796600937843323}
+72/72 - 2s - loss: 0.9797 - accuracy: 0.6574 - 2s/epoch - 31ms/step
+Epoch 9/20
+validation_epoch {"epoch": 9, "cat_recall": 0.15, "macro_recall": 0.523, "accuracy": 0.523, "loss": 0.8762416243553162}
+72/72 - 2s - loss: 0.8762 - accuracy: 0.6907 - 2s/epoch - 31ms/step
+Epoch 10/20
+validation_epoch {"epoch": 10, "cat_recall": 0.04, "macro_recall": 0.5309999999999999, "accuracy": 0.531, "loss": 0.813755214214325}
+72/72 - 2s - loss: 0.8138 - accuracy: 0.7107 - 2s/epoch - 35ms/step
+Epoch 11/20
