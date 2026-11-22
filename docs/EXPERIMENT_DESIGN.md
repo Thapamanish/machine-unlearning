@@ -15,3 +15,9 @@ bash scripts/tf_python.sh experiment/compare.py --condition imbalanced --seed 42
 ```
 
 The script implements poisoned/random/class-aware comparisons only. Retraining and fine-tuning remain to be implemented before the full evaluation. No result or certified-forgetting claim follows from this design. Related work and novelty remain under review.
+
+Reference implementation: `experiment/references.py` reads the saved manifest and poisoned checkpoint from a completed comparison. It verifies the manifest hash and checks that the poisoned checkpoint reproduces the original validation confusion matrix. Retraining starts with fresh weights and Adam/AMSGrad for the same five epochs as the poisoned model, using corrected labels throughout. Fine-tuning starts from the poisoned weights with a fresh SGD optimizer (learning rate 0.01) for one full corrected-data epoch, following the authors' fine-tuning style. These references have different training workloads from the two-round correction budget. Their recorded times include `fit` only; random/class-aware repair times include full-data error scans, so do not interpret the timings as a perfectly matched comparison. Record all workloads and timing boundaries.
+
+```bash
+bash scripts/tf_python.sh experiment/references.py --source runs/aware_imbalanced_42 --output runs/references_imbalanced_42
+```
