@@ -1,299 +1,319 @@
-            3892,
-            55,
-            1648,
-            2789,
-            1432,
-            2106,
-            583,
-            2285,
-            4072,
-            941,
-            3841,
-            3340,
-            1496,
-            529,
-            2716,
-            2017,
-            1949,
-            4893,
-            2526,
-            4027,
-            623,
-            2743,
-            4982,
-            4987,
-            1635,
-            3727,
-            383,
-            1236,
-            4596,
-            3479,
-            4440,
-            2371,
-            3092,
-            1863,
-            4924,
-            1040,
-            2271,
-            761,
-            2997,
-            2887,
-            1676,
-            1988,
-            1073,
-            4923,
-            115,
-            3765,
-            3548,
-            3413,
-            1653,
-            510,
-            65,
-            576,
-            4167,
-            4820,
-            580,
-            4457,
-            3807,
-            1169,
-            4989,
-            258,
-            1792,
-            2764,
-            4493,
-            577,
-            2979,
-            458,
-            4045,
-            4383,
-            1126,
-            4675,
-            4619,
-            3839,
-            2866,
-            4267,
-            444,
-            796,
-            3420,
-            2497,
-            3084,
-            4270,
-            1316,
-            4865,
-            3563,
-            86,
-            1878,
-            2267,
-            3769,
-            75,
-            3511,
-            4604,
-            2110,
-            2636,
-            2936,
-            6,
-            2358,
-            3406,
-            2403,
-            3376,
-            903,
-            1458,
-            1223,
-            938,
-            4976,
-            2142,
-            3763,
-            4459,
-            725,
-            3550,
-            948,
-            1604,
-            1515,
-            2336,
-            1610,
-            3175,
-            4791,
-            2,
-            807,
-            2735,
-            1165,
-            4938,
-            4995,
-            4299,
-            242,
-            1704,
-            472,
-            1247,
-            263,
-            4416,
-            3108,
-            2436,
-            3837,
-            3544,
-            1787,
-            750,
-            1919,
-            200,
-            4286,
-            909,
-            1003,
-            801,
-            4933,
-            1472,
-            1107,
-            1067,
-            1615,
-            110,
-            4387,
-            1479,
-            3528,
-            782,
-            1408,
-            2416,
-            3634,
-            1009,
-            3111,
-            2131,
-            1914,
-            3539,
-            1829,
-            4260,
-            2567,
-            2693,
-            3997,
-            503,
-            2981,
-            1647,
-            1595,
-            1488,
-            4025,
-            4822,
-            157,
-            2509,
-            2957,
-            238,
-            1410,
-            1127,
-            1261,
-            3188,
-            1421,
-            4753,
-            4662,
-            1611,
-            839,
-            395,
-            4309,
-            1441,
-            2798,
-            2221,
-            2369,
-            2212,
-            4782,
-            1533,
-            3409,
-            1559,
-            1926,
-            435,
-            962,
-            4155,
-            2600,
-            1742,
-            3730,
-            3809,
-            3402,
-            4179,
-            1307,
-            4918,
-            69,
-            2176,
-            4090,
-            2799,
-            3154,
-            3203,
-            440
-          ]
-        }
-      ],
-      "total_draws": 962,
-      "unique_draws": 730,
-      "repeated_draws": 232
-    }
+        8,
+        3,
+        0,
+        2,
+        3,
+        7,
+        2,
+        4,
+        65
+      ]
+    ]
   },
+  "retraining": {
+    "validation": {
+      "accuracy": 0.587,
+      "macro_recall": 0.587,
+      "target_recall": 0.45,
+      "per_class_recall": [
+        0.62,
+        0.65,
+        0.26,
+        0.45,
+        0.7,
+        0.37,
+        0.7,
+        0.72,
+        0.72,
+        0.68
+      ],
+      "confusion_matrix": [
+        [
+          62,
+          6,
+          3,
+          1,
+          5,
+          2,
+          2,
+          5,
+          11,
+          3
+        ],
+        [
+          7,
+          65,
+          0,
+          1,
+          4,
+          1,
+          2,
+          1,
+          4,
+          15
+        ],
+        [
+          10,
+          4,
+          26,
+          11,
+          24,
+          7,
+          7,
+          6,
+          2,
+          3
+        ],
+        [
+          3,
+          0,
+          5,
+          45,
+          16,
+          12,
+          9,
+          6,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          3,
+          2,
+          70,
+          3,
+          7,
+          9,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          6,
+          21,
+          15,
+          37,
+          7,
+          9,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          14,
+          1,
+          70,
+          4,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          8,
+          10,
+          3,
+          0,
+          72,
+          2,
+          1
+        ],
+        [
+          9,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          72,
+          9
+        ],
+        [
+          5,
+          11,
+          1,
+          3,
+          2,
+          0,
+          3,
+          5,
+          2,
+          68
+        ]
+      ]
+    },
+    "seconds": 50.43148515303619,
+    "epochs": 20,
+    "optimizer": "Adam AMSGrad",
+    "learning_rate": 0.0001,
+    "checkpoint_sha256": "89c26db8a99199c6f68eafbfd6f343756acf9b9a6942d0d98c86aefe59451e66"
+  },
+  "fine_tuning": {
+    "validation": {
+      "accuracy": 0.447,
+      "macro_recall": 0.44700000000000006,
+      "target_recall": 0.21,
+      "per_class_recall": [
+        0.56,
+        0.66,
+        0.26,
+        0.21,
+        0.29,
+        0.24,
+        0.81,
+        0.29,
+        0.52,
+        0.63
+      ],
+      "confusion_matrix": [
+        [
+          56,
+          9,
+          1,
+          0,
+          6,
+          0,
+          4,
+          0,
+          10,
+          14
+        ],
+        [
+          9,
+          66,
+          0,
+          1,
+          0,
+          0,
+          3,
+          1,
+          3,
+          17
+        ],
+        [
+          16,
+          5,
+          26,
+          11,
+          5,
+          3,
+          27,
+          0,
+          3,
+          4
+        ],
+        [
+          5,
+          8,
+          4,
+          21,
+          3,
+          21,
+          26,
+          3,
+          5,
+          4
+        ],
+        [
+          4,
+          2,
+          7,
+          2,
+          29,
+          6,
+          40,
+          2,
+          4,
+          4
+        ],
+        [
+          4,
+          7,
+          3,
+          17,
+          4,
+          24,
+          28,
+          6,
+          1,
+          6
+        ],
+        [
+          1,
+          5,
+          1,
+          3,
+          3,
+          2,
+          81,
+          1,
+          1,
+          2
+        ],
+        [
+          5,
+          5,
+          7,
+          7,
+          10,
+          2,
+          20,
+          29,
+          4,
+          11
+        ],
+        [
+          14,
+          9,
+          0,
+          1,
+          3,
+          1,
+          1,
+          0,
+          52,
+          19
+        ],
+        [
+          2,
+          18,
+          1,
+          1,
+          1,
+          0,
+          10,
+          0,
+          4,
+          63
+        ]
+      ]
+    },
+    "seconds": 4.406953897094354,
+    "epochs": 1,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "starting_weights": "source poisoned checkpoint",
+    "checkpoint_sha256": "7d99eb833417d45fdd90a88a0aa2fd7ac9f9f623e968750476acd6f4c6e42083"
+  },
+  "timing_scope": "fit only; excludes validation, checkpoint I/O, model construction and data loading",
   "limitations": [
-    "adapted original random repair loop",
+    "adapted runtime and short training schedule",
     "validation only",
-    "no retraining or fine-tuning baseline",
+    "retraining and fine-tuning do not share the two-round correction-draw budget",
     "no certified forgetting"
   ]
 }
-2026-11-22 20:31:26.267604: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-2026-11-22 20:31:26.267667: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-2026-11-22 20:31:26.268885: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-Model: "sequential"
-_________________________________________________________________
- Layer (type)                Output Shape              Param #   
-=================================================================
- conv2d (Conv2D)             (None, 32, 32, 128)       3584      
-                                                                 
- batch_normalization (Batch  (None, 32, 32, 128)       512       
- Normalization)                                                  
-                                                                 
- conv2d_1 (Conv2D)           (None, 32, 32, 128)       147584    
-                                                                 
- batch_normalization_1 (Bat  (None, 32, 32, 128)       512       
- chNormalization)                                                
-                                                                 
- max_pooling2d (MaxPooling2  (None, 16, 16, 128)       0         
- D)                                                              
-                                                                 
- dropout (Dropout)           (None, 16, 16, 128)       0         
-                                                                 
- conv2d_2 (Conv2D)           (None, 16, 16, 128)       147584    
-                                                                 
- batch_normalization_2 (Bat  (None, 16, 16, 128)       512       
- chNormalization)                                                
-                                                                 
- conv2d_3 (Conv2D)           (None, 16, 16, 128)       147584    
-                                                                 
- batch_normalization_3 (Bat  (None, 16, 16, 128)       512       
- chNormalization)                                                
-                                                                 
- max_pooling2d_1 (MaxPoolin  (None, 8, 8, 128)         0         
- g2D)                                                            
-                                                                 
- dropout_1 (Dropout)         (None, 8, 8, 128)         0         
-                                                                 
- conv2d_4 (Conv2D)           (None, 8, 8, 128)         147584    
-                                                                 
- batch_normalization_4 (Bat  (None, 8, 8, 128)         512       
- chNormalization)                                                
-                                                                 
- conv2d_5 (Conv2D)           (None, 8, 8, 128)         147584    
-                                                                 
- batch_normalization_5 (Bat  (None, 8, 8, 128)         512       
- chNormalization)                                                
-                                                                 
- max_pooling2d_2 (MaxPoolin  (None, 4, 4, 128)         0         
- g2D)                                                            
-                                                                 
- dropout_2 (Dropout)         (None, 4, 4, 128)         0         
-                                                                 
- flatten (Flatten)           (None, 2048)              0         
-                                                                 
- dense (Dense)               (None, 512)               1049088   
-                                                                 
- batch_normalization_6 (Bat  (None, 512)               2048      
- chNormalization)                                                
-                                                                 
- dense_1 (Dense)             (None, 10)                5130      
-                                                                 
-=================================================================
-Total params: 1800842 (6.87 MB)
-Trainable params: 1798282 (6.86 MB)
-Non-trainable params: 2560 (10.00 KB)
-_________________________________________________________________
-None
-WARNING:absl:Skipping variable loading for optimizer 'Adam', because it has 1 variables whereas the saved optimizer has 91 variables. 
+2026-11-22 20:32:26.870196: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-22 20:32:26.870256: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-22 20:32:26.871451: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
 Model: "sequential"
 _________________________________________________________________
  Layer (type)                Output Shape              Param #   
@@ -359,42 +379,22 @@ Non-trainable params: 2560 (10.00 KB)
 _________________________________________________________________
 None
 Epoch 1/20
-2026-11-22 20:31:31.719886: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+2026-11-22 20:32:31.227875: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape insequential/dropout/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1795379493.338462   49521 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-79/79 - 8s - loss: 2.3374 - accuracy: 0.2450 - 8s/epoch - 98ms/step
+I0000 00:00:1795379553.247972   50268 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+72/72 - 8s - loss: 2.2946 - accuracy: 0.2598 - 8s/epoch - 109ms/step
 Epoch 2/20
-79/79 - 2s - loss: 1.8313 - accuracy: 0.3736 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.7782 - accuracy: 0.3946 - 2s/epoch - 29ms/step
 Epoch 3/20
-79/79 - 2s - loss: 1.5971 - accuracy: 0.4446 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.5300 - accuracy: 0.4722 - 2s/epoch - 29ms/step
 Epoch 4/20
-79/79 - 2s - loss: 1.4503 - accuracy: 0.4910 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.3817 - accuracy: 0.5220 - 2s/epoch - 29ms/step
 Epoch 5/20
-79/79 - 2s - loss: 1.3352 - accuracy: 0.5222 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.2319 - accuracy: 0.5667 - 2s/epoch - 29ms/step
 Epoch 6/20
-79/79 - 2s - loss: 1.2260 - accuracy: 0.5664 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.1232 - accuracy: 0.6054 - 2s/epoch - 29ms/step
 Epoch 7/20
-79/79 - 2s - loss: 1.1253 - accuracy: 0.6036 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 1.0486 - accuracy: 0.6354 - 2s/epoch - 29ms/step
 Epoch 8/20
-79/79 - 2s - loss: 1.0730 - accuracy: 0.6226 - 2s/epoch - 28ms/step
+72/72 - 2s - loss: 0.9899 - accuracy: 0.6413 - 2s/epoch - 29ms/step
 Epoch 9/20
-79/79 - 2s - loss: 0.9936 - accuracy: 0.6418 - 2s/epoch - 28ms/step
-Epoch 10/20
-79/79 - 2s - loss: 0.9194 - accuracy: 0.6780 - 2s/epoch - 28ms/step
-Epoch 11/20
-79/79 - 2s - loss: 0.8689 - accuracy: 0.6896 - 2s/epoch - 28ms/step
-Epoch 12/20
-79/79 - 2s - loss: 0.8290 - accuracy: 0.7124 - 2s/epoch - 28ms/step
-Epoch 13/20
-79/79 - 2s - loss: 0.7854 - accuracy: 0.7224 - 2s/epoch - 28ms/step
-Epoch 14/20
-79/79 - 2s - loss: 0.7181 - accuracy: 0.7510 - 2s/epoch - 28ms/step
-Epoch 15/20
-79/79 - 2s - loss: 0.6705 - accuracy: 0.7652 - 2s/epoch - 28ms/step
-Epoch 16/20
-79/79 - 2s - loss: 0.6360 - accuracy: 0.7854 - 2s/epoch - 28ms/step
-Epoch 17/20
-79/79 - 2s - loss: 0.5935 - accuracy: 0.7958 - 2s/epoch - 28ms/step
-Epoch 18/20
-79/79 - 2s - loss: 0.5355 - accuracy: 0.8176 - 2s/epoch - 28ms/step
-Epoch 19/20
