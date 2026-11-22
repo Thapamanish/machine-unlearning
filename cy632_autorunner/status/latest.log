@@ -1,37 +1,3 @@
-          ],
-          [
-            2,
-            7,
-            3,
-            0,
-            1,
-            1,
-            2,
-            1,
-            8,
-            75
-          ]
-        ]
-      },
-      "repair_seconds": 1.3735441559692845,
-      "trace": [
-        {
-          "round": 1,
-          "error_pool": 118,
-          "draws": 118,
-          "target_draws": 53,
-          "indices": [
-            1949,
-            3415,
-            2857,
-            141,
-            3146,
-            2921,
-            2502,
-            4400,
-            3805,
-            2635,
-            1184,
             1555,
             4156,
             1787,
@@ -398,3 +364,37 @@ I0000 00:00:1795378321.963327   36900 device_compiler.h:186] Compiled cluster us
 Epoch 2/20
 72/72 - 2s - loss: 1.7649 - accuracy: 0.4146 - 2s/epoch - 29ms/step
 Epoch 3/20
+72/72 - 2s - loss: 1.5213 - accuracy: 0.4807 - 2s/epoch - 29ms/step
+Epoch 4/20
+72/72 - 2s - loss: 1.3618 - accuracy: 0.5315 - 2s/epoch - 29ms/step
+Epoch 5/20
+72/72 - 2s - loss: 1.2344 - accuracy: 0.5770 - 2s/epoch - 29ms/step
+Epoch 6/20
+72/72 - 2s - loss: 1.1345 - accuracy: 0.6046 - 2s/epoch - 29ms/step
+Epoch 7/20
+72/72 - 2s - loss: 1.0474 - accuracy: 0.6376 - 2s/epoch - 29ms/step
+Epoch 8/20
+72/72 - 2s - loss: 0.9488 - accuracy: 0.6746 - 2s/epoch - 29ms/step
+Epoch 9/20
+72/72 - 2s - loss: 0.8793 - accuracy: 0.6985 - 2s/epoch - 29ms/step
+Epoch 10/20
+72/72 - 2s - loss: 0.8035 - accuracy: 0.7291 - 2s/epoch - 29ms/step
+Epoch 11/20
+72/72 - 2s - loss: 0.7353 - accuracy: 0.7452 - 2s/epoch - 29ms/step
+Epoch 12/20
+72/72 - 2s - loss: 0.6863 - accuracy: 0.7613 - 2s/epoch - 29ms/step
+Epoch 13/20
+72/72 - 2s - loss: 0.6399 - accuracy: 0.7850 - 2s/epoch - 29ms/step
+Epoch 14/20
+72/72 - 2s - loss: 0.5811 - accuracy: 0.8046 - 2s/epoch - 29ms/step
+Epoch 15/20
+72/72 - 2s - loss: 0.5154 - accuracy: 0.8326 - 2s/epoch - 29ms/step
+Epoch 16/20
+72/72 - 2s - loss: 0.5096 - accuracy: 0.8293 - 2s/epoch - 29ms/step
+Epoch 17/20
+72/72 - 2s - loss: 0.4526 - accuracy: 0.8491 - 2s/epoch - 29ms/step
+Epoch 18/20
+72/72 - 2s - loss: 0.4239 - accuracy: 0.8572 - 2s/epoch - 29ms/step
+Epoch 19/20
+72/72 - 2s - loss: 0.3812 - accuracy: 0.8761 - 2s/epoch - 29ms/step
+Epoch 20/20
