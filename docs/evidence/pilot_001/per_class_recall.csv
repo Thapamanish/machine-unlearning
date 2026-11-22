@@ -1,0 +1,11 @@
+class,poisoned_recall,repaired_recall
+airplane,0.28,0.55
+automobile,0.55,0.55
+bird,0.26,0.38
+cat,0.34,0.34
+deer,0.48,0.46
+dog,0.41,0.41
+frog,0.64,0.59
+horse,0.57,0.54
+ship,0.76,0.59
+truck,0.52,0.57
