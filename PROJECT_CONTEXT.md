@@ -24,3 +24,5 @@ Updated: 2026-11-21.
 - Five- vs 20-epoch corrected-data retraining, seed 42: balanced cat 30->43%, macro 51.1->62.4%; imbalanced cat 1->6%, macro 51.0->60.4%. Five epochs insufficient as a settled reference; one seed, no convergence proof. Final test not evaluated.
 
 - Shared schedule selected using 8 corrected-data validation curves (four seeds, both conditions), predeclared candidates 5/10/15/20: mean macro recall 0.49725/0.545125/0.570625/0.59025; selected 20 epochs. Curves and selection: results/schedule_selection/. Validation selection is exploratory, final test untouched. Matched 20-epoch factorial job 012 queued; results pending. Check runner status on user request.
+
+- Job 013 completed: all 16 paired comparisons used two 32-example rounds and exact saved 20-epoch checkpoints. Four-seed validation mean random -> class-aware cat recall: balanced 10% 35.5->36.75%, balanced 50% 17.75->15.5%, imbalanced 10% 4.25->5.25%, imbalanced 50% 1.75->2.0%. Fixed 50% quota can reduce cat draws: balanced 50% random averaged 45.5/64 vs quota 32/64. See results/batch32/; validation-selected schedule, no test evaluation.
