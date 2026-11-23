@@ -28,5 +28,17 @@ class SamplingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             select([1, 1], [3, 3], 3, 3, .5, 1, True)
 
+    def test_high_target_proportion_preserves_random_batch(self):
+        labels = [3] * 80 + [1] * 20
+        random_batch = select(range(100), labels, 32, 3, .5, 42, False)
+        aware_batch = select(range(100), labels, 32, 3, .5, 42, True)
+        self.assertGreater(sum(labels[i] == 3 for i in random_batch), 16)
+        self.assertEqual(random_batch, aware_batch)
+
+    def test_odd_batch_rounds_minimum_up(self):
+        labels = [3] * 20 + [1] * 80
+        batch = select(range(100), labels, 5, 3, .5, 42, True)
+        self.assertGreaterEqual(sum(labels[i] == 3 for i in batch), 3)
+
 if __name__ == '__main__':
     unittest.main()
