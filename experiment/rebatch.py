@@ -31,7 +31,7 @@ def evaluate():
  return {'accuracy':float(np.mean(pred==vy)),'macro_recall':float(recall.mean()),'target_recall':float(recall[c['target_class']]),'per_class_recall':recall.tolist(),'confusion_matrix':cm.tolist()}
 before=evaluate()
 if before['confusion_matrix']!=prior['results']['poisoned']['confusion_matrix']: raise ValueError('Checkpoint does not reproduce source validation')
-result={'status':'completed','condition':prior['condition'],'seed':seed,'config':c,'budget':{'batch_size':a.batch_size,'rounds':a.rounds,'maximum_draws':a.batch_size*a.rounds},'source_manifest_sha256':sha(manifest),'source_checkpoint_sha256':ckpt_sha,'source_validation_matches':True,'upstream_commit':PIN,'runtime':runtime,'poisoned':before,'methods':{}}
+result={'status':'completed','sampler_version':'minimum_fraction_v1','condition':prior['condition'],'seed':seed,'config':c,'budget':{'batch_size':a.batch_size,'rounds':a.rounds,'maximum_draws':a.batch_size*a.rounds},'source_manifest_sha256':sha(manifest),'source_checkpoint_sha256':ckpt_sha,'source_validation_matches':True,'upstream_commit':PIN,'runtime':runtime,'poisoned':before,'methods':{}}
 for mode in ['random','class_aware']:
  model.set_weights(initial);trace=[];draws=[];start=time.perf_counter()
  for step in range(a.rounds):
