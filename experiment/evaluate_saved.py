@@ -95,7 +95,7 @@ def audit(output, archive_path):
                 metrics=classification(labels[val],pred)
                 if metrics['confusion_matrix']!=item['validation']['confusion_matrix']: raise ValueError(item['method']+' validation confusion mismatch')
                 models.append({'method':item['method'],'path':item['path'],'sha256':item['sha256'],'validation':metrics})
-            checked.append({'id':entry['id'],'manifest':entry['manifest'],'manifest_sha256':entry['manifest_sha256'],'config':c,'models':models})
+            checked.append({'id':entry['id'],'condition':entry['condition'],'rate':entry['rate'],'seed':entry['seed'],'manifest':entry['manifest'],'manifest_sha256':entry['manifest_sha256'],'config':c,'models':models})
             print('PASS',entry['id'],flush=True)
             tf.keras.backend.clear_session()
         except Exception as exc:
