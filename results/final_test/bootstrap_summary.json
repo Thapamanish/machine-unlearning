@@ -1,0 +1,67 @@
+{
+  "evaluation_file": "results/final_test_001/metrics_test.json",
+  "test_archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "interpretation": "95% intervals resample test examples conditional on these models; they do not include training-seed or validation-selection uncertainty.",
+  "paired_cat_recall_bootstrap": {
+    "balanced_10": {
+      "mean_difference": 0.012499999999999999,
+      "seed_differences": [
+        0.019,
+        0.022,
+        0.0,
+        0.009
+      ],
+      "ci95_test_examples": [
+        0.00925,
+        0.016
+      ],
+      "bootstrap_replicates": 10000,
+      "seed": 6322026
+    },
+    "balanced_50": {
+      "mean_difference": 0.0,
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ci95_test_examples": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_replicates": 10000,
+      "seed": 6322026
+    },
+    "imbalanced_10": {
+      "mean_difference": 0.014,
+      "seed_differences": [
+        0.012,
+        0.025,
+        0.012,
+        0.007
+      ],
+      "ci95_test_examples": [
+        0.0105,
+        0.01775
+      ],
+      "bootstrap_replicates": 10000,
+      "seed": 6322026
+    },
+    "imbalanced_50": {
+      "mean_difference": 0.0015,
+      "seed_differences": [
+        0.0,
+        0.005,
+        0.0,
+        0.001
+      ],
+      "ci95_test_examples": [
+        0.0005,
+        0.00275
+      ],
+      "bootstrap_replicates": 10000,
+      "seed": 6322026
+    }
+  }
+}
