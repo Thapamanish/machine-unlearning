@@ -1,5 +1,0 @@
-condition,flip_rate,mean_cat_recall_difference,ci95_low,ci95_high,seed_42_difference,seed_43_difference,seed_44_difference,seed_45_difference
-balanced,10,0.012499999999999999,0.00925,0.016,0.019,0.022,0.0,0.009
-balanced,50,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-imbalanced,10,0.014,0.0105,0.01775,0.012,0.025,0.012,0.007
-imbalanced,50,0.0015,0.0005,0.00275,0.0,0.005,0.0,0.001
