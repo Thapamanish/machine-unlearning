@@ -32,4 +32,6 @@ Run the framework-independent tests from the repository root:
 python3 -m unittest discover -s tests -v
 ```
 
-The upstream implementation is pinned to commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2` and retains its MIT license. See the [source audit](docs/INITIAL_AUDIT.md) and [AI assistance disclosure](docs/AI_ASSISTANCE.md).
+The upstream implementation is pinned to commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2` and retains its MIT license. See the [source audit](docs/INITIAL_AUDIT.md).
+
+The author independently completed the final research and implementation. OpenAI Codex helped update the repository README and reproduction instructions after the experiment was complete.
