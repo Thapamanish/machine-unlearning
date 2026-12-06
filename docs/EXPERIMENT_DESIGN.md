@@ -1,23 +1,51 @@
-# Class-aware repair comparison
+# Final experiment and reproduction
 
-Question: for the same poisoned checkpoint and fixed repair budget, does giving the affected class more places in each correction batch improve its recall? This is a hypothesis.
+The completed comparison crosses two training sets (500 or 100 cats, 500 examples of every other class) with two cat-to-dog label flip rates (10% and 50%). The numbers of flipped labels are 50/250 with balanced data and 10/50 with fewer cats. The seeds are 42–45. Each condition and seed has a clean validation split drawn from the official training partition. The official test evaluation followed the [locked protocol](FINAL_TEST_PROTOCOL.md).
 
-Use CIFAR-10 cat (class 3) as the affected class and flip 50 of its training labels to dog (class 5). The balanced condition has 500 training examples per class; the imbalanced condition has 100 cats and 500 of every other class. Each condition uses the same 50 poisoned cat images for a given seed, drawn from the shared first 100 cats. This holds the number and identities of flips fixed, while their rate changes from 10% to 50%. Therefore the balanced/imbalanced comparison combines class prevalence and poison-rate effects; it is not a pure isolation of imbalance. Validation has 100 clean examples per class, disjoint from training and identical for both conditions. Official test is not evaluated.
+## Training and repair
 
-Train a separate poisoned model per condition. For each model, both repair methods start from identical weights and have the same corrected labels, learning rate, head tensors, two rounds and at most 512 distinct errors per round. The random method samples uniformly from the current full training-error pool, following the released CIFAR loop's logic. The current class-aware method draws a uniform batch, then replaces non-cat examples with available cat errors only if fewer than 50% are cats (rounding up). When the error pool has too few cat examples, include all available cat errors; an empty pool ends repair. The earlier fixed-quota results use a different sampler and remain archived. Sampling has no replacement within a round, but the same example can recur across rounds. If a pool has fewer than 512 errors, the method uses the available errors; thus report actual draws and do not claim exact equality when pool sizes differ. Equal update counts and upper bounds are the primary budget; wall-clock time and scans are reported separately.
-
-Both methods use the upstream `approx_retraining` first-order update, current model predictions as old labels, and corrected labels as replacements. This comparison reimplements the surrounding loop for explicit sampling and traceability, so call it an adaptation of the original method. It assumes corrected labels for all training examples are accessible, not merely identified poisoned examples. Log sampled indices, target counts, unique/repeated draws, class recalls, accuracy, confusion matrices and repair time. Timing includes training-set scans and updates, excludes final validation and checkpoint writing. Compare cat recall, macro recall, overall accuracy and side effects such as dog recall; match seeds across conditions, use several seeds for main results and keep the final test locked until validation decisions are fixed.
-
-Run one condition and seed at a time:
+The original experiment used TensorFlow 2.15.1 on Linux with an NVIDIA GPU. Run these commands from the repository root to set up the isolated environment and fetch the pinned upstream source:
 
 ```bash
-bash scripts/tf_python.sh experiment/compare.py --condition imbalanced --seed 42 --output runs/aware_imbalanced_42
+bash scripts/setup_tf215.sh
+bash scripts/tf_python.sh scripts/check_tf215.py
 ```
 
-The script implements poisoned/random/class-aware comparisons only. Retraining and fine-tuning remain to be implemented before the full evaluation. No result or certified-forgetting claim follows from this design. Related work and novelty remain under review.
+The commands below show the balanced, 10%-flip, seed-42 cell. Use fresh output directories. For the other cells, use the corresponding config and condition, and repeat for seeds 42–45.
 
-Reference implementation: `experiment/references.py` reads the saved manifest and poisoned checkpoint from a completed comparison. It verifies the manifest hash and checks that the poisoned checkpoint reproduces the original validation confusion matrix. Retraining starts with fresh weights and Adam/AMSGrad for the same five epochs as the poisoned model, using corrected labels throughout. Fine-tuning starts from the poisoned weights with a fresh SGD optimizer (learning rate 0.01) for one full corrected-data epoch, following the authors' fine-tuning style. These references have different training workloads from the two-round correction budget. Their recorded times include `fit` only; random/class-aware repair times include full-data error scans, so do not interpret the timings as a perfectly matched comparison. Record all workloads and timing boundaries.
+| Condition | Cat labels flipped | Config under `configs/` |
+| --- | ---: | --- |
+| balanced | 10% | `class_aware_pilot_20epoch.json` |
+| balanced | 50% | `balanced_50pct_20epoch.json` |
+| imbalanced | 10% | `imbalanced_10pct_20epoch.json` |
+| imbalanced | 50% | `class_aware_pilot_20epoch.json` |
 
 ```bash
-bash scripts/tf_python.sh experiment/references.py --source runs/aware_imbalanced_42 --output runs/references_imbalanced_42
+bash scripts/tf_python.sh experiment/compare.py \
+  --config configs/class_aware_pilot_20epoch.json \
+  --condition balanced --seed 42 --output runs/matched20_balanced_10_42
+bash scripts/tf_python.sh experiment/references.py \
+  --source runs/matched20_balanced_10_42 --output runs/matched20_ref_balanced_10_42
+bash scripts/tf_python.sh experiment/rebatch.py \
+  --source runs/matched20_balanced_10_42 --output runs/minimum32_balanced_10_42 \
+  --batch-size 32 --rounds 2
 ```
+
+`compare.py` supplies the poisoned 20-epoch checkpoint and manifest. Its built-in repairs use the earlier configuration. `references.py` supplies the clean 20-epoch retraining and one-epoch fine-tuning references. `rebatch.py` supplies both repair checkpoints for the final comparison, reusing the poisoned checkpoint and manifest.
+
+Both repair methods make the same first-order update on the final six trainable tensors. They update the pool of incorrectly predicted training examples after each round. The cat-focused sampler swaps in available cat errors when the initial draw contains fewer than 50% cats. Both methods recorded 64 draws per run. An example can recur across rounds. Earlier validation experiments and their repair rules remain documented under [results/](../results/).
+
+## Recompute the saved test analysis
+
+The original audit required the exact remote checkpoints and manifests listed in the audit config. Recreated checkpoints may differ byte-for-byte. A fresh clone contains the audit record and saved test predictions.
+
+To recompute paired differences and bootstrap intervals, use the CIFAR-10 Python archive and a fresh output directory. The script checks the archive checksum before reading the labels and performs no model inference.
+
+```bash
+bash scripts/tf_python.sh experiment/summarize_test.py \
+  --input results/final_test/metrics_test.json \
+  --archive /path/to/cifar-10-batches-py.tar.gz \
+  --output runs/recomputed_test_summary
+```
+
+Compare the regenerated `test_summary_paired_contrasts.csv` and `test_summary_per_seed.csv` with the [archived results](../results/final_test/README.md). The four seeds share test images. The bootstrap intervals capture test-example variation for the saved models. Training-seed and validation-selection uncertainty fall outside their scope.
