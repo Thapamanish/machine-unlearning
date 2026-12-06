@@ -1,10 +1,11 @@
-.conda/
 .venv/
 __pycache__/
 *.pyc
 data/
-runs/
-logs/
-upstream/
+/runs/
+*.zip
 .env
-.DS_Store
+connection*.json
+upstream/
+logs/
+.conda/

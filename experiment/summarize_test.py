@@ -90,8 +90,7 @@ def main():
                               for seed, value in zip((42, 43, 44, 45), point_by_seed)}})
 
     args.output.mkdir(parents=True, exist_ok=False)
-    # Preserve predictions in a compact file small enough for the autorunner's
-    # bounded Git artifact mirror, while retaining the evaluator's original file.
+    # Save a compact JSON copy alongside the full evaluator output.
     compact_path = args.output / 'metrics_test_compact.json'
     compact_path.write_text(json.dumps(result, separators=(',', ':'), allow_nan=False) + '\n')
     with (args.output / 'test_summary_per_seed.csv').open('w', newline='') as stream:

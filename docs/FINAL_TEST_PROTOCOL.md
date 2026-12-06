@@ -22,7 +22,3 @@ Timing is not a primary outcome. Existing times have different measurement bound
 Run `experiment/evaluate_saved.py --phase final-test` exactly once against the passed audit seal. It verifies the audit, evaluator/config hashes, upstream source revision, manifests and model hashes before loading the test partition. Write to a new, exclusive `results/final_test_001` directory. Do not change model selection, hyperparameters, metrics, or sampler in response to test results. A genuine execution failure may be repaired and rerun only with the failure and reason recorded; never select among runs by score.
 
 The result and this locked protocol are committed before submission. The summary script may calculate prespecified summaries and bootstrap intervals from the saved predictions; it must not change the evaluation or select models.
-
-## Execution record
-
-The single run completed with exit code 0 on 2026-11-26 05:35 UTC. It evaluated 80 models and passed the validation seal, dataset checksum, and checkpoint/manifest hash checks. The autorunner job hash was `f14fa84dc724fe3443dad7d9f52e943c9d99f6b446024302d05ea7450b74e769`. Results and predictions are preserved in `results/final_test/`; the paired summaries use 10,000 bootstrap replicates with random seed 6322026.

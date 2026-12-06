@@ -1,6 +1,6 @@
 # Final CIFAR-10 test evaluation
 
-One locked evaluation scored all 80 prespecified checkpoints: four conditions × four seeds × five methods. It completed on the SDSU JupyterHub A100 MIG environment on 2026-11-26 05:35 UTC (Nov 25, 9:35 PM Pacific), using TensorFlow 2.15.1. Autorunner job hash: `f14fa84dc724fe3443dad7d9f52e943c9d99f6b446024302d05ea7450b74e769`; exit code 0. The validation seal passed and the CIFAR archive SHA-256 matched `6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce`.
+One locked evaluation scored all 80 prespecified checkpoints: four conditions × four seeds × five methods. It completed on an NVIDIA A100 MIG environment on 2026-11-26 05:35 UTC (Nov 25, 9:35 PM Pacific), using TensorFlow 2.15.1. Evaluation job hash: `f14fa84dc724fe3443dad7d9f52e943c9d99f6b446024302d05ea7450b74e769`; exit code 0. The validation seal passed and the CIFAR archive SHA-256 matched `6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce`.
 
 ## Mean test metrics across seeds
 

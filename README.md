@@ -1,37 +1,76 @@
-# Repairing Poisoned Models
+# Class-Aware Label Correction for Machine Unlearning
 
-Individual CY632 project, Option 1. This study extends the label-correction method from Warnecke et al., [Machine Unlearning of Features and Labels](https://www.ndss-symposium.org/ndss-paper/machine-unlearning-of-features-and-labels/) (NDSS 2023).
+This repository contains the code, experiment configurations, saved results, figures, report, and presentation slides for an empirical study extending Warnecke et al. (*Machine Unlearning of Features and Labels*, NDSS 2023).
 
-## What we tested
+The project evaluates whether enforcing a minimum 50% target-class quota in first-order label-correction batches improves recall of a poisoned minority class (CIFAR-10 `cat`, flipped to `dog`) under a fixed two-round repair budget (`2 x 32` examples), compared against uniform random repair, full corrected-data retraining, and one-epoch fine-tuning.
 
-We trained an image classifier on CIFAR-10, a collection of small pictures in ten categories. We deliberately labeled 10% or 50% of the cat training pictures as dogs. We also tested what happens when the model sees fewer cats than pictures of other categories.
+## Submission Files
 
-Both repair methods start from the same trained model and use two rounds of 32 examples drawn from its current training mistakes. Random repair draws uniformly. Cat-focused repair uses the same random draw, then replaces non-cat examples if fewer than 16 are cats and enough additional cat mistakes are available. Both methods assume the correct training labels are known. The experiment used four paired seeds (42–45).
+- [Manish_Thapa_Report.pdf](Manish_Thapa_Report.pdf) — Final project report (PDF)
+- [Manish_Thapa_Presentation.pdf](Manish_Thapa_Presentation.pdf) — Presentation slides (PDF)
+- [REPORT.md](REPORT.md) — Markdown version of the report
 
-## What we found
+## Repository Layout
 
-On the official test set, cat-focused repair changed cat recall (the share of real cats correctly identified) relative to random repair by:
+- `experiment/` — Core experiment, sampling, evaluation, and summary scripts:
+  - `sampling.py` — Balanced/imbalanced CIFAR-10 splits, poisoning, and batch samplers
+  - `compare.py` — Runs poisoned training, random repair, and class-aware repair
+  - `references.py` — Runs corrected-data retraining and fine-tuning baselines
+  - `retraining_epochs.py` — Epoch schedule selection on validation data
+  - `rebatch.py` — Re-runs repair with matched batch sizes
+  - `evaluate_saved.py` — Read-only evaluator for validation audit and final test scoring
+  - `evaluation_metrics.py` — Per-class recall, macro recall, accuracy, and confusion matrices
+  - `summarize_test.py` — Generates per-seed CSVs, paired contrasts, and bootstrap intervals
+- `configs/` — JSON configurations for the factorial conditions and validation audit
+- `results/` — Recorded outputs from validation exploration, audit, and the final test evaluation (`results/final_test/`)
+- `figures/` — SVG figures used in the report and `generate.py` to regenerate them
+- `docs/` — Experiment design (`EXPERIMENT_DESIGN.md`) and locked test protocol (`FINAL_TEST_PROTOCOL.md`)
+- `scripts/` — Setup and helper scripts (`fetch_upstream.sh`, `setup_tf215.sh`, `tf_python.sh`, etc.)
+- `requirements/` — TensorFlow 2.15 dependency specifications
+- `tests/` — Unit tests for sampling and evaluation metrics
 
-| Training data | 10% of cat labels changed | 50% of cat labels changed |
-| --- | ---: | ---: |
-| Equal numbers per class | +1.25 percentage points | 0.00 percentage points |
-| Fewer cats | +1.40 percentage points | +0.15 percentage points |
+## Quick Start
 
-Dog recall sometimes fell. With balanced training and 50% label flips, random batches already met the cat minimum, so the methods matched in these runs. The results are exploratory and measure prediction quality after approximate repair. They provide no certified forgetting guarantee.
-
-## Results and reproducibility
-
-- [Final test results](results/final_test/README.md) include the reported metrics, per-seed comparisons, and saved predictions for all 80 evaluated checkpoints.
-- [Experiment design and commands](docs/EXPERIMENT_DESIGN.md) explain the training and repair steps and how to regenerate paired summaries from saved predictions.
-- [Locked test protocol](docs/FINAL_TEST_PROTOCOL.md) and the [validation audit](results/validation_audit/metrics_audit.json) record the original evaluation. The dataset and model weights are stored separately from this repository.
-- [Pilot results](results/pilot_001/README.md) document the earlier five-epoch environment and method check.
-
-Run the framework-independent tests from the repository root:
+### 1. Run Unit Tests
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 ```
 
-The upstream implementation is pinned to commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2` and retains its MIT license. See the [source audit](docs/INITIAL_AUDIT.md).
+### 2. Regenerate Report Figures
 
-The author independently completed the final research and implementation. OpenAI Codex helped update the repository README and reproduction instructions after the experiment was complete.
+Regenerates all five SVG figures in `figures/` from `results/final_test/`:
+
+```bash
+python3 figures/generate.py
+```
+
+### 3. Fetch Upstream Code (Optional)
+
+The experiment builds on the MIT-licensed Warnecke et al. repository (commit `10fadb2dc1ac0128b56b4450907c4affb508a8f2`), which is excluded from git history and can be fetched locally with:
+
+```bash
+bash scripts/fetch_upstream.sh
+```
+
+### 4. Running Experiments (TensorFlow 2.15 GPU Environment)
+
+After installing dependencies from `requirements/tf215-pilot.txt` (or using `scripts/setup_tf215.sh`), run a condition/seed comparison and its reference baselines:
+
+```bash
+bash scripts/tf_python.sh experiment/compare.py --condition imbalanced --seed 42 --output runs/imbalanced_42
+bash scripts/tf_python.sh experiment/references.py --source runs/imbalanced_42 --output runs/references_imbalanced_42
+```
+
+## Summary of Final Test Results
+
+Mean CIFAR-10 test cat recall across four seeds (42–45) under a two-round (`2 x 32`) repair budget:
+
+| Condition | Flip Rate | Poisoned | Random Repair | Class-Aware Repair | Paired Diff (Class-Aware - Random) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Balanced | 10% | 29.05% | 33.18% | 34.43% | +1.25 pp |
+| Balanced | 50% | 10.28% | 16.73% | 16.73% | 0.00 pp |
+| Imbalanced | 10% | 3.57% | 4.28% | 5.68% | +1.40 pp |
+| Imbalanced | 50% | 1.02% | 1.78% | 1.93% | +0.15 pp |
+
+See [REPORT.md](REPORT.md) or [Manish_Thapa_Report.pdf](Manish_Thapa_Report.pdf) for full per-seed results, retraining/fine-tuning baselines, tradeoffs, and limitations.
