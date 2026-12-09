@@ -1,5 +1,7 @@
 # Class-Aware Label Correction for Machine Unlearning
 
+> **Retired.** This research project is preserved with its code, experiment configurations, figures, and reported results.
+
 This repository contains the code, experiment configurations, saved results, figures, report, and presentation slides for an empirical study extending Warnecke et al. (*Machine Unlearning of Features and Labels*, NDSS 2023).
 
 The project evaluates whether enforcing a minimum 50% target-class quota in first-order label-correction batches improves recall of a poisoned minority class (CIFAR-10 `cat`, flipped to `dog`) under a fixed two-round repair budget (`2 x 32` examples), compared against uniform random repair, full corrected-data retraining, and one-epoch fine-tuning.
