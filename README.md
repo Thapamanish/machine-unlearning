@@ -4,6 +4,12 @@ This repository contains the code, experiment configurations, saved results, fig
 
 The project evaluates whether enforcing a minimum 50% target-class quota in first-order label-correction batches improves recall of a poisoned minority class (CIFAR-10 `cat`, flipped to `dog`) under a fixed two-round repair budget (`2 x 32` examples), compared against uniform random repair, full corrected-data retraining, and one-epoch fine-tuning.
 
+## Results at a glance
+
+Across the four reported seeds, class-aware repair improved mean target-class recall by **1.40 percentage points** over random repair in the imbalanced 10% flip condition. The reported gain was **0.15 points** in the imbalanced 50% condition. See the [final results](#summary-of-final-test-results) and [report](REPORT.md) for the other conditions and limitations.
+
+![Comparison of target-class recall across the tested repair conditions](figures/03_cat_recall_comparison.svg)
+
 ## Submission Files
 
 - [Manish_Thapa_Report.pdf](Manish_Thapa_Report.pdf) — Final project report (PDF)
