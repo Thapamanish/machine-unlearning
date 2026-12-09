@@ -1,8 +1,12 @@
 # Class-Aware Label Correction for Machine Unlearning
 
-> **Retired.** This research project is preserved with its code, experiment configurations, figures, and reported results.
+**Status** · Archived.
 
-This repository contains the code, experiment configurations, saved results, figures, report, and presentation slides for an empirical study extending Warnecke et al. (*Machine Unlearning of Features and Labels*, NDSS 2023).
+A research project testing whether class-aware sampling improves minority-class recall during label correction. The repository preserves the experiment design, code, reported results, and plots.
+
+For a short review, start with the [research report](REPORT.md) and the results figure below. The saved results are included. Training was not rerun for this archive.
+
+The study extends Warnecke et al. (*Machine Unlearning of Features and Labels*, NDSS 2023).
 
 The project evaluates whether enforcing a minimum 50% target-class quota in first-order label-correction batches improves recall of a poisoned minority class (CIFAR-10 `cat`, flipped to `dog`) under a fixed two-round repair budget (`2 x 32` examples), compared against uniform random repair, full corrected-data retraining, and one-epoch fine-tuning.
 
